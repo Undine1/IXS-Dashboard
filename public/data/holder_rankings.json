@@ -5,7 +5,7 @@
       "rank": 1,
       "holder": "0x85001cc4867c5e1c22da4b79bb8852b9e2a06da0",
       "chainsHolding": 1,
-      "totalIxs": "74,344,874.71",
+      "totalIxs": "74,358,389.90",
       "label": "Migration Contract"
     },
     {
@@ -26,7 +26,7 @@
       "rank": 4,
       "holder": "0x5a58505a96d1dbf8df91cb21b54419fc36e93fde",
       "chainsHolding": 1,
-      "totalIxs": "5,093,640.92",
+      "totalIxs": "5,091,809.95",
       "label": "Wormhole Bridge"
     },
     {
@@ -47,7 +47,7 @@
       "rank": 7,
       "holder": "0xc09bf2b1bc8725903c509e8caeef9190857215a8",
       "chainsHolding": 1,
-      "totalIxs": "3,169,284.12",
+      "totalIxs": "3,155,765.58",
       "label": "Uniswap V2"
     },
     {
@@ -103,7 +103,7 @@
       "rank": 15,
       "holder": "0x3ee18b2214aff97000d974cf647e7c347e8fa585",
       "chainsHolding": 1,
-      "totalIxs": "1,152,335.16",
+      "totalIxs": "1,126,104.94",
       "label": "Wormhole Bridge"
     },
     {
@@ -124,7 +124,7 @@
       "rank": 18,
       "holder": "0x0bcaebeeee604443feb6d5314a726626a858ebd3",
       "chainsHolding": 1,
-      "totalIxs": "772,846.49",
+      "totalIxs": "767,900.47",
       "label": "Contract"
     },
     {
@@ -822,17 +822,17 @@
     },
     {
       "rank": 118,
+      "holder": "0xf87b839077db0e5ea5bf8b6460c8413abe72bc2b",
+      "chainsHolding": 1,
+      "totalIxs": "151,703.74",
+      "label": "Contract"
+    },
+    {
+      "rank": 119,
       "holder": "0x559148ab57bae33acddab4574e98ade9a4238a00",
       "chainsHolding": 1,
       "totalIxs": "150,371.17",
       "label": null
-    },
-    {
-      "rank": 119,
-      "holder": "0xf87b839077db0e5ea5bf8b6460c8413abe72bc2b",
-      "chainsHolding": 1,
-      "totalIxs": "149,872.77",
-      "label": "Contract"
     },
     {
       "rank": 120,
@@ -3518,7 +3518,7 @@
     {
       "rank": 503,
       "holder": "0x384123299c86202845a8d3a80649f79cfb57950f",
-      "chainsHolding": 1,
+      "chainsHolding": 2,
       "totalIxs": "26,230.22",
       "label": null
     },
@@ -4203,6 +4203,6 @@
     }
   ],
   "totalRowCount": 11731,
-  "lastRefreshed": "2026-11-28T14:38:00.076Z",
+  "lastRefreshed": "2026-11-28T15:58:06.673Z",
   "source": "rpc-snapshot"
 }
