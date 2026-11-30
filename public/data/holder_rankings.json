@@ -19,14 +19,14 @@
       "rank": 3,
       "holder": "0x000000000004444c5dc75cb358380d2e3de08a90",
       "chainsHolding": 1,
-      "totalIxs": "5,585,983.96",
+      "totalIxs": "5,593,406.95",
       "label": "Uniswap V4"
     },
     {
       "rank": 4,
       "holder": "0x5a58505a96d1dbf8df91cb21b54419fc36e93fde",
       "chainsHolding": 1,
-      "totalIxs": "5,136,473.19",
+      "totalIxs": "5,142,891.19",
       "label": "Wormhole Bridge"
     },
     {
@@ -47,7 +47,7 @@
       "rank": 7,
       "holder": "0xc09bf2b1bc8725903c509e8caeef9190857215a8",
       "chainsHolding": 1,
-      "totalIxs": "3,022,527.04",
+      "totalIxs": "3,024,533.11",
       "label": "Uniswap V2"
     },
     {
@@ -131,7 +131,7 @@
       "rank": 19,
       "holder": "0x0bcaebeeee604443feb6d5314a726626a858ebd3",
       "chainsHolding": 1,
-      "totalIxs": "763,200.16",
+      "totalIxs": "762,518.27",
       "label": "Contract"
     },
     {
@@ -215,7 +215,7 @@
       "rank": 31,
       "holder": "0xd22a820dc52f1cacea7a5c86da16757f434f43c6",
       "chainsHolding": 1,
-      "totalIxs": "543,363.10",
+      "totalIxs": "541,037.99",
       "label": "IXS/USDC Base"
     },
     {
@@ -306,7 +306,7 @@
       "rank": 44,
       "holder": "0xcf99708556f3d9c3d7f441582737733f197f0601",
       "chainsHolding": 3,
-      "totalIxs": "419,728.28",
+      "totalIxs": "419,741.94",
       "label": null
     },
     {
@@ -1340,23 +1340,23 @@
     },
     {
       "rank": 192,
-      "holder": "0xccb73fb817770fcf14659b8d283c5acef55c72b5",
-      "chainsHolding": 1,
-      "totalIxs": "89,696.84",
-      "label": null
-    },
-    {
-      "rank": 193,
       "holder": "0xd798caaac3c633af962fe5e29cfde673fbadb0fc",
       "chainsHolding": 1,
       "totalIxs": "89,637.11",
       "label": null
     },
     {
-      "rank": 194,
+      "rank": 193,
       "holder": "0x9ab09df2709bbd2a2ef56abc4ed70cf813209de4",
       "chainsHolding": 2,
       "totalIxs": "89,253.83",
+      "label": null
+    },
+    {
+      "rank": 194,
+      "holder": "0xccb73fb817770fcf14659b8d283c5acef55c72b5",
+      "chainsHolding": 1,
+      "totalIxs": "89,202.26",
       "label": null
     },
     {
@@ -4202,7 +4202,7 @@
       "label": null
     }
   ],
-  "totalRowCount": 11717,
-  "lastRefreshed": "2026-11-30T21:28:01.480Z",
+  "totalRowCount": 11721,
+  "lastRefreshed": "2026-11-30T22:48:00.115Z",
   "source": "rpc-snapshot"
 }
