@@ -5,7 +5,7 @@
       "rank": 1,
       "holder": "0x85001cc4867c5e1c22da4b79bb8852b9e2a06da0",
       "chainsHolding": 1,
-      "totalIxs": "75,713,409.45",
+      "totalIxs": "75,722,842.47",
       "label": "Migration Contract"
     },
     {
@@ -26,7 +26,7 @@
       "rank": 4,
       "holder": "0x5a58505a96d1dbf8df91cb21b54419fc36e93fde",
       "chainsHolding": 1,
-      "totalIxs": "5,144,359.60",
+      "totalIxs": "5,145,963.20",
       "label": "Wormhole Bridge"
     },
     {
@@ -47,7 +47,7 @@
       "rank": 7,
       "holder": "0xc09bf2b1bc8725903c509e8caeef9190857215a8",
       "chainsHolding": 1,
-      "totalIxs": "3,033,257.11",
+      "totalIxs": "3,028,344.37",
       "label": "Uniswap V2"
     },
     {
@@ -131,7 +131,7 @@
       "rank": 19,
       "holder": "0x0bcaebeeee604443feb6d5314a726626a858ebd3",
       "chainsHolding": 1,
-      "totalIxs": "762,847.49",
+      "totalIxs": "761,452.88",
       "label": "Contract"
     },
     {
@@ -215,7 +215,7 @@
       "rank": 31,
       "holder": "0xd22a820dc52f1cacea7a5c86da16757f434f43c6",
       "chainsHolding": 1,
-      "totalIxs": "532,260.96",
+      "totalIxs": "531,251.76",
       "label": "IXS/USDC Base"
     },
     {
@@ -843,24 +843,24 @@
     },
     {
       "rank": 121,
-      "holder": "0xf87b839077db0e5ea5bf8b6460c8413abe72bc2b",
-      "chainsHolding": 1,
-      "totalIxs": "143,679.16",
-      "label": "Contract"
-    },
-    {
-      "rank": 122,
       "holder": "0xbe27a46c7e3f50de28c1f7fc2fc8be76aa690a40",
       "chainsHolding": 2,
       "totalIxs": "143,223.23",
       "label": null
     },
     {
-      "rank": 123,
+      "rank": 122,
       "holder": "0x6dcf6f0759abc7c14972a7f60df2350a67e1ae82",
       "chainsHolding": 2,
       "totalIxs": "142,663.37",
       "label": null
+    },
+    {
+      "rank": 123,
+      "holder": "0xf87b839077db0e5ea5bf8b6460c8413abe72bc2b",
+      "chainsHolding": 1,
+      "totalIxs": "142,075.56",
+      "label": "Contract"
     },
     {
       "rank": 124,
@@ -1011,58 +1011,58 @@
     },
     {
       "rank": 145,
+      "holder": "0xc5a0a8a61c7c91e79b506e16549d286fb0d8ea05",
+      "chainsHolding": 1,
+      "totalIxs": "129,974.91",
+      "label": null
+    },
+    {
+      "rank": 146,
       "holder": "0xa7471deb0a8e0a1c5731e162c61055169990060b",
       "chainsHolding": 1,
       "totalIxs": "129,867.43",
       "label": null
     },
     {
-      "rank": 146,
+      "rank": 147,
       "holder": "0xd7fb647c0f165ff9849fe97f62a0389c77c4c55f",
       "chainsHolding": 2,
       "totalIxs": "129,702.12",
       "label": null
     },
     {
-      "rank": 147,
+      "rank": 148,
       "holder": "0x70e0257e593c0719317c9bb9422115bbc1b7712b",
       "chainsHolding": 1,
       "totalIxs": "128,938.88",
       "label": null
     },
     {
-      "rank": 148,
+      "rank": 149,
       "holder": "0x2edf00b5498c484d8095242c4ee648a8ad5919e4",
       "chainsHolding": 1,
       "totalIxs": "127,691.32",
       "label": null
     },
     {
-      "rank": 149,
+      "rank": 150,
       "holder": "0x3000d7c1c81dd174c11acab9a92d141438056e1e",
       "chainsHolding": 1,
       "totalIxs": "127,661.51",
       "label": null
     },
     {
-      "rank": 150,
+      "rank": 151,
       "holder": "0x0de4348c28c4e9ef19d5faf4024ef6653c326ec8",
       "chainsHolding": 1,
       "totalIxs": "125,033.71",
       "label": null
     },
     {
-      "rank": 151,
+      "rank": 152,
       "holder": "0x5043efb11f7d45adc30c929afea1a8c9e51f2c9c",
       "chainsHolding": 1,
       "totalIxs": "122,862.29",
-      "label": null
-    },
-    {
-      "rank": 152,
-      "holder": "0xc5a0a8a61c7c91e79b506e16549d286fb0d8ea05",
-      "chainsHolding": 1,
-      "totalIxs": "120,611.83",
       "label": null
     },
     {
@@ -4202,7 +4202,7 @@
       "label": null
     }
   ],
-  "totalRowCount": 11711,
-  "lastRefreshed": "2026-12-01T13:37:51.874Z",
+  "totalRowCount": 11710,
+  "lastRefreshed": "2026-12-01T14:58:08.304Z",
   "source": "rpc-snapshot"
 }
