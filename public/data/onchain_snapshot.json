@@ -1,6 +1,6 @@
 {
   "pools": {
-    "generatedAt": "2026-12-02T06:47:56.171Z",
+    "generatedAt": "2026-12-02T08:08:00.482Z",
     "data": {
       "pools": [
         {
@@ -13,9 +13,9 @@
           "protocol": "uniswap-v4",
           "explorerUrl": "https://dexscreener.com/robinhood/0x252827c9712732983d1d720e87ff5f2d875fae840ff128c0331cce0baa6a4bf8",
           "valuation": "liquidity-principal",
-          "value": 198808.3530945433,
-          "tokenPriceUsd": 0.002053620317859641,
-          "observedAt": "2026-12-02T06:47:54.000Z"
+          "value": 202157.06266847704,
+          "tokenPriceUsd": 0.0020874339091250618,
+          "observedAt": "2026-12-02T08:07:58.000Z"
         },
         {
           "type": "Crypto",
@@ -26,18 +26,18 @@
           "poolManager": "0x000000000004444c5dc75cb358380d2e3de08a90",
           "protocol": "uniswap-v2+v4",
           "explorerUrl": "https://dexscreener.com/ethereum/0x73d7c860998ca3c01ce8c808f5577d94d545d1b4",
-          "value": 319024.91508356703,
-          "observedAt": "2026-12-02T06:47:47.000Z",
+          "value": 323688.2216537815,
+          "observedAt": "2026-12-02T08:07:47.000Z",
           "underlyingPools": [
             {
               "address": "0xc09bf2b1bc8725903c509e8caeef9190857215a8",
               "protocol": "uniswap-v2",
-              "value": 123536.47522418291
+              "value": 125341.85430695402
             },
             {
               "address": "0xd54a5e98dc3d0a90a058d4e46b2db9e7d92dbf50598833035e1f27eac4f23a4f",
               "protocol": "uniswap-v4",
-              "value": 195488.4398593841
+              "value": 198346.3673468275
             }
           ]
         },
@@ -54,7 +54,7 @@
             "decimals0": 6,
             "decimals1": 18
           },
-          "value": 21895.37918
+          "value": 21925.783138
         },
         {
           "type": "RWA",
@@ -100,7 +100,7 @@
     }
   },
   "burnStats": {
-    "generatedAt": "2026-12-02T06:47:56.171Z",
+    "generatedAt": "2026-12-02T08:08:00.482Z",
     "data": {
       "ethereum": {
         "balances": {
@@ -122,25 +122,25 @@
     }
   },
   "vaultTvl": {
-    "generatedAt": "2026-12-02T06:47:56.171Z",
+    "generatedAt": "2026-12-02T08:08:00.482Z",
     "data": {
       "vaults": [
         {
           "name": "IX High Yield Bond - Permissionless",
           "address": "0xaD01573b459805E3954398796203d830B57A8bD9",
           "network": "avalanche",
-          "valueUsd": 509.140809,
-          "navUpdatedAt": "2026-11-28T17:28:15.000Z"
+          "valueUsd": 509.097913,
+          "navUpdatedAt": "2026-12-02T07:47:10.000Z"
         },
         {
           "name": "IX High Yield Bond - Permissioned",
           "address": "0x864E9C192a724773C2bB8C1e84572996074F0B41",
           "network": "avalanche",
-          "valueUsd": 550.112784,
-          "navUpdatedAt": "2026-11-28T17:28:20.000Z"
+          "valueUsd": 550.066435,
+          "navUpdatedAt": "2026-12-02T07:47:15.000Z"
         }
       ],
-      "totalValueUsd": 1059.253593
+      "totalValueUsd": 1059.164348
     }
   }
 }
