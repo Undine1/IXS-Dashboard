@@ -47,7 +47,7 @@
       "rank": 7,
       "holder": "0xc09bf2b1bc8725903c509e8caeef9190857215a8",
       "chainsHolding": 1,
-      "totalIxs": "3,162,273.04",
+      "totalIxs": "3,156,199.96",
       "label": "Uniswap V2"
     },
     {
@@ -117,7 +117,7 @@
       "rank": 17,
       "holder": "0x0bcaebeeee604443feb6d5314a726626a858ebd3",
       "chainsHolding": 1,
-      "totalIxs": "772,514.39",
+      "totalIxs": "772,337.73",
       "label": "Contract"
     },
     {
@@ -194,7 +194,7 @@
       "rank": 28,
       "holder": "0xd22a820dc52f1cacea7a5c86da16757f434f43c6",
       "chainsHolding": 1,
-      "totalIxs": "580,468.68",
+      "totalIxs": "580,645.34",
       "label": "IXS/USDC Base"
     },
     {
@@ -878,94 +878,94 @@
     },
     {
       "rank": 126,
+      "holder": "0x2edf00b5498c484d8095242c4ee648a8ad5919e4",
+      "chainsHolding": 1,
+      "totalIxs": "138,956.00",
+      "label": null
+    },
+    {
+      "rank": 127,
       "holder": "0x4bbed5b0920c71f848537de14c7039cf2cbbd5e8",
       "chainsHolding": 2,
       "totalIxs": "138,816.22",
       "label": null
     },
     {
-      "rank": 127,
+      "rank": 128,
       "holder": "0x0651b1b66b50aaa99996e6bb4f368c244f5d7d75",
       "chainsHolding": 1,
       "totalIxs": "138,410.20",
       "label": null
     },
     {
-      "rank": 128,
+      "rank": 129,
       "holder": "0xa94c6057648bd68db635a975e2d0944a1788b25c",
       "chainsHolding": 1,
       "totalIxs": "137,694.54",
       "label": null
     },
     {
-      "rank": 129,
+      "rank": 130,
       "holder": "0xbd8a642228b5346fb8a57747e1aabaf75df3e66e",
       "chainsHolding": 1,
       "totalIxs": "136,848.47",
       "label": null
     },
     {
-      "rank": 130,
+      "rank": 131,
       "holder": "0x53580b8cf1c66a092a0a1e1613175ec9e6fcc201",
       "chainsHolding": 2,
       "totalIxs": "136,323.23",
       "label": null
     },
     {
-      "rank": 131,
+      "rank": 132,
       "holder": "0xa13b1fbcf523ad755eecc26a7c695dbe9e97415b",
       "chainsHolding": 1,
       "totalIxs": "136,034.12",
       "label": null
     },
     {
-      "rank": 132,
+      "rank": 133,
       "holder": "0xa6a30e95148c0d311ebd20434d5c0e391cf0fb29",
       "chainsHolding": 1,
       "totalIxs": "135,999.96",
       "label": null
     },
     {
-      "rank": 133,
+      "rank": 134,
       "holder": "0x69b82ed5d013dca009be91f760bab079b30d29ab",
       "chainsHolding": 1,
       "totalIxs": "135,950.05",
       "label": null
     },
     {
-      "rank": 134,
+      "rank": 135,
       "holder": "0x014f0165e8431683d8aab5368566d5e0821f1aa1",
       "chainsHolding": 1,
       "totalIxs": "135,513.76",
       "label": null
     },
     {
-      "rank": 135,
+      "rank": 136,
       "holder": "0xc5eec5f00f084b3841342bedaac527bc28fe01b1",
       "chainsHolding": 1,
       "totalIxs": "134,713.37",
       "label": null
     },
     {
-      "rank": 136,
+      "rank": 137,
       "holder": "0x2d777de8d1c46a1d33c51238d978cddef03ef6fe",
       "chainsHolding": 1,
       "totalIxs": "134,286.00",
       "label": null
     },
     {
-      "rank": 137,
+      "rank": 138,
       "holder": "0x065a27ae088ed1ffd0f24fe3116b9697bbbc748e",
       "chainsHolding": 1,
       "totalIxs": "132,971.75",
       "label": "Contract"
-    },
-    {
-      "rank": 138,
-      "holder": "0x2edf00b5498c484d8095242c4ee648a8ad5919e4",
-      "chainsHolding": 1,
-      "totalIxs": "132,891.30",
-      "label": null
     },
     {
       "rank": 139,
@@ -4203,6 +4203,6 @@
     }
   ],
   "totalRowCount": 11680,
-  "lastRefreshed": "2026-12-04T10:27:58.393Z",
+  "lastRefreshed": "2026-12-04T11:47:52.938Z",
   "source": "rpc-snapshot"
 }
