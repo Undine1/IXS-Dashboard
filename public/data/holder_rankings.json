@@ -26,7 +26,7 @@
       "rank": 4,
       "holder": "0x5a58505a96d1dbf8df91cb21b54419fc36e93fde",
       "chainsHolding": 1,
-      "totalIxs": "5,162,428.51",
+      "totalIxs": "5,163,361.32",
       "label": "Wormhole Bridge"
     },
     {
@@ -115,17 +115,17 @@
     },
     {
       "rank": 17,
-      "holder": "0x0bcaebeeee604443feb6d5314a726626a858ebd3",
-      "chainsHolding": 1,
-      "totalIxs": "769,663.88",
-      "label": "Contract"
-    },
-    {
-      "rank": 18,
       "holder": "0xf1443dfac1f31fddb766f8f366160cdd4a80bee4",
       "chainsHolding": 1,
       "totalIxs": "763,201.49",
       "label": null
+    },
+    {
+      "rank": 18,
+      "holder": "0x0bcaebeeee604443feb6d5314a726626a858ebd3",
+      "chainsHolding": 1,
+      "totalIxs": "756,997.60",
+      "label": "Contract"
     },
     {
       "rank": 19,
@@ -171,31 +171,31 @@
     },
     {
       "rank": 25,
+      "holder": "0xd22a820dc52f1cacea7a5c86da16757f434f43c6",
+      "chainsHolding": 1,
+      "totalIxs": "600,313.94",
+      "label": "IXS/USDC Base"
+    },
+    {
+      "rank": 26,
       "holder": "0x00784b13082709d392ea04a0525560305988d4c8",
       "chainsHolding": 1,
       "totalIxs": "597,470.18",
       "label": null
     },
     {
-      "rank": 26,
+      "rank": 27,
       "holder": "0xb76de6d63ba3f52cf85f00d33470a5e45d4c4992",
       "chainsHolding": 1,
       "totalIxs": "595,590.86",
       "label": null
     },
     {
-      "rank": 27,
+      "rank": 28,
       "holder": "0x4a26612dbcdc6efd351c2d86125e4ca2919c3bd0",
       "chainsHolding": 1,
       "totalIxs": "594,864.98",
       "label": null
-    },
-    {
-      "rank": 28,
-      "holder": "0xd22a820dc52f1cacea7a5c86da16757f434f43c6",
-      "chainsHolding": 1,
-      "totalIxs": "586,449.23",
-      "label": "IXS/USDC Base"
     },
     {
       "rank": 29,
@@ -824,7 +824,7 @@
       "rank": 118,
       "holder": "0xf87b839077db0e5ea5bf8b6460c8413abe72bc2b",
       "chainsHolding": 1,
-      "totalIxs": "146,071.95",
+      "totalIxs": "145,139.14",
       "label": "Contract"
     },
     {
@@ -4202,7 +4202,7 @@
       "label": null
     }
   ],
-  "totalRowCount": 11677,
-  "lastRefreshed": "2026-12-04T21:58:06.136Z",
+  "totalRowCount": 11678,
+  "lastRefreshed": "2026-12-04T23:18:04.991Z",
   "source": "rpc-snapshot"
 }
