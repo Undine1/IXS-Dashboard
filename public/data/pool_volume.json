@@ -2,24 +2,24 @@
   "pools": {
     "0xd093a031df30f186976a1e2936b16d95ca7919d6": {
       "total_usd": 3832891.20135,
-      "lastUpdated": "2026-12-08T17:47:51.524Z",
+      "lastUpdated": "2026-12-08T19:07:49.545Z",
       "chain": "polygon",
       "usdc": "0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174"
     },
     "0xd22a820dc52f1cacea7a5c86da16757f434f43c6": {
-      "total_usd": 3397804.504056,
-      "lastUpdated": "2026-12-08T17:47:52.608Z",
+      "total_usd": 3397823.945463,
+      "lastUpdated": "2026-12-08T19:07:57.431Z",
       "chain": "base",
       "usdc": "0x833589fCd6eDb6E08f4c7C32D4f71b54bdA02913"
     }
   },
   "checkpoints": {
     "0xd093a031df30f186976a1e2936b16d95ca7919d6": {
-      "lastTimestamp": 1796752069,
-      "lastBlock": 98697710,
+      "lastTimestamp": 1796756867,
+      "lastBlock": 98700909,
       "finalized": {
-        "lastBlock": 98697707,
-        "blockHash": "0xa6ef7ca27866ce172742e89d91cd514944607fa3adee255a36f0ad09e45b5e57",
+        "lastBlock": 98700907,
+        "blockHash": "0x13dff80e47be799c95db587acac6fc65825c041ef3132757083ad8181c37c3b8",
         "totalRaw": "3832891201350",
         "identity": {
           "chain": "polygon",
@@ -28,15 +28,15 @@
           "decimals": 6
         }
       },
-      "blockHash": "0x17fae70196fa411eab01169fba575e1eb816d39b9b87eaf1f5e3c9388c509119"
+      "blockHash": "0xf810f69a5174ce086470d67a5310e83d9dfd0119f959a2fe83299b5a951a01ca"
     },
     "0xd22a820dc52f1cacea7a5c86da16757f434f43c6": {
-      "lastTimestamp": 1796752071,
-      "lastBlock": 67808480,
+      "lastTimestamp": 1796756869,
+      "lastBlock": 67832470,
       "finalized": {
-        "lastBlock": 67803892,
-        "blockHash": "0x426a46cedb1a65ceed0474fb6b3380c00ae7f7e14dafc41a17c6dbabc8b8143f",
-        "totalRaw": "3397804504056",
+        "lastBlock": 67826936,
+        "blockHash": "0xf15ab020d7c0dacb8782ec62f6e8722b2f134ecfc25ca4ce1729018b48e46009",
+        "totalRaw": "3397823945463",
         "identity": {
           "chain": "base",
           "poolAddress": "0xd22a820dc52f1cacea7a5c86da16757f434f43c6",
@@ -44,8 +44,8 @@
           "decimals": 6
         }
       },
-      "blockHash": "0xcd06132b407d322c8c5616c5b15a182d82ddfca34323ddbf6c249fa941355748"
+      "blockHash": "0x2c7cb12d074b27c5bb3c3eacf4e3dbfeacaca9d00cbfa549bcdf68a3df223274"
     }
   },
-  "lastUpdated": "2026-12-08T17:47:52.608Z"
+  "lastUpdated": "2026-12-08T19:07:57.431Z"
 }
