@@ -1,10 +1,10 @@
 {
   "0xd093a031df30f186976a1e2936b16d95ca7919d6": {
-    "lastTimestamp": 1796699267,
-    "lastBlock": 98662510,
+    "lastTimestamp": 1796704066,
+    "lastBlock": 98665709,
     "finalized": {
-      "lastBlock": 98662508,
-      "blockHash": "0xca32cc00aaade528945bcbc82a29b17f60c499df9e5362990594f0f5f3cb1697",
+      "lastBlock": 98665707,
+      "blockHash": "0xda9493bc08fca692a3f277af5a678010e7c92858d29729da3778a5e10b44a91d",
       "totalRaw": "3832891201350",
       "identity": {
         "chain": "polygon",
@@ -13,15 +13,15 @@
         "decimals": 6
       }
     },
-    "blockHash": "0x729ec5bf870ab959e48ff740fb703de7628a687c29358c98772c23b8c92f0c43"
+    "blockHash": "0xbd1c4aef949ab814307f6c2a76d03fa2f8c687bf2e503342654a36519f62fddb"
   },
   "0xd22a820dc52f1cacea7a5c86da16757f434f43c6": {
-    "lastTimestamp": 1796699268,
-    "lastBlock": 67544466,
+    "lastTimestamp": 1796704067,
+    "lastBlock": 67568459,
     "finalized": {
-      "lastBlock": 67538965,
-      "blockHash": "0xf13e55ca91664c2852d9c3633f97801e6cc27580ab61dffc5619f9dc0b881fd3",
-      "totalRaw": "3397446574423",
+      "lastBlock": 67563838,
+      "blockHash": "0xf7852dca4b61fd4515d84b3be16b640deb214e741719023bf33f4dc87480a309",
+      "totalRaw": "3397666642207",
       "identity": {
         "chain": "base",
         "poolAddress": "0xd22a820dc52f1cacea7a5c86da16757f434f43c6",
@@ -29,6 +29,6 @@
         "decimals": 6
       }
     },
-    "blockHash": "0x6d25ed596e970fc2840f27762627da7e494c9335586ee2e28b8f7d72032cdc76"
+    "blockHash": "0xcb4063034e8a43004d2a1e2a694fbe291f782831e9cb66e4a4cb280880106ec2"
   }
 }
