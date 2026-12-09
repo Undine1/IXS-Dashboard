@@ -1,6 +1,6 @@
 {
   "pools": {
-    "generatedAt": "2026-12-09T11:17:57.063Z",
+    "generatedAt": "2026-12-09T12:37:54.889Z",
     "data": {
       "pools": [
         {
@@ -13,9 +13,9 @@
           "protocol": "uniswap-v4",
           "explorerUrl": "https://dexscreener.com/robinhood/0x252827c9712732983d1d720e87ff5f2d875fae840ff128c0331cce0baa6a4bf8",
           "valuation": "liquidity-principal",
-          "value": 156180.97419093887,
-          "tokenPriceUsd": 0.0014959742144011524,
-          "observedAt": "2026-12-09T11:17:55.000Z"
+          "value": 157130.33250126144,
+          "tokenPriceUsd": 0.001505067611082964,
+          "observedAt": "2026-12-09T12:37:53.000Z"
         },
         {
           "type": "Crypto",
@@ -26,18 +26,18 @@
           "poolManager": "0x000000000004444c5dc75cb358380d2e3de08a90",
           "protocol": "uniswap-v2+v4",
           "explorerUrl": "https://dexscreener.com/ethereum/0x73d7c860998ca3c01ce8c808f5577d94d545d1b4",
-          "value": 251093.200414546,
-          "observedAt": "2026-12-09T11:17:47.000Z",
+          "value": 251944.1751815005,
+          "observedAt": "2026-12-09T12:37:47.000Z",
           "underlyingPools": [
             {
               "address": "0xc09bf2b1bc8725903c509e8caeef9190857215a8",
               "protocol": "uniswap-v2",
-              "value": 98409.27521359579
+              "value": 98652.06197173068
             },
             {
               "address": "0xd54a5e98dc3d0a90a058d4e46b2db9e7d92dbf50598833035e1f27eac4f23a4f",
               "protocol": "uniswap-v4",
-              "value": 152683.9252009502
+              "value": 153292.11320976983
             }
           ]
         },
@@ -100,12 +100,12 @@
     }
   },
   "burnStats": {
-    "generatedAt": "2026-12-09T11:17:57.063Z",
+    "generatedAt": "2026-12-09T12:37:54.889Z",
     "data": {
       "ethereum": {
         "balances": {
           "0x000000000000000000000000000000000000dead": "718452494823023343489772",
-          "0x73d7c860998ca3c01ce8c808f5577d94d545d1b4": "17265237453101234952984",
+          "0x73d7c860998ca3c01ce8c808f5577d94d545d1b4": "17272038929836426690460",
           "0xec36cffd536fac67513871e114df58470696734b": "204000000000000000000000"
         }
       },
@@ -122,7 +122,7 @@
     }
   },
   "vaultTvl": {
-    "generatedAt": "2026-12-09T11:17:57.063Z",
+    "generatedAt": "2026-12-09T12:37:54.889Z",
     "data": {
       "vaults": [
         {
