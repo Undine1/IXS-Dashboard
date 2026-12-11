@@ -1,6 +1,6 @@
 {
   "pools": {
-    "generatedAt": "2026-12-11T03:38:01.038Z",
+    "generatedAt": "2026-12-11T04:57:57.270Z",
     "data": {
       "pools": [
         {
@@ -13,9 +13,9 @@
           "protocol": "uniswap-v4",
           "explorerUrl": "https://dexscreener.com/robinhood/0x252827c9712732983d1d720e87ff5f2d875fae840ff128c0331cce0baa6a4bf8",
           "valuation": "liquidity-principal",
-          "value": 157721.8821524926,
-          "tokenPriceUsd": 0.0015138049173790038,
-          "observedAt": "2026-12-11T03:37:59.000Z"
+          "value": 157176.60580586942,
+          "tokenPriceUsd": 0.0015052637180600255,
+          "observedAt": "2026-12-11T04:57:55.000Z"
         },
         {
           "type": "Crypto",
@@ -26,18 +26,18 @@
           "poolManager": "0x000000000004444c5dc75cb358380d2e3de08a90",
           "protocol": "uniswap-v2+v4",
           "explorerUrl": "https://dexscreener.com/ethereum/0x73d7c860998ca3c01ce8c808f5577d94d545d1b4",
-          "value": 251082.2692231355,
-          "observedAt": "2026-12-11T03:37:59.000Z",
+          "value": 250932.72612382506,
+          "observedAt": "2026-12-11T04:57:47.000Z",
           "underlyingPools": [
             {
               "address": "0xc09bf2b1bc8725903c509e8caeef9190857215a8",
               "protocol": "uniswap-v2",
-              "value": 98238.2440710322
+              "value": 98195.60106754776
             },
             {
               "address": "0xd54a5e98dc3d0a90a058d4e46b2db9e7d92dbf50598833035e1f27eac4f23a4f",
               "protocol": "uniswap-v4",
-              "value": 152844.0251521033
+              "value": 152737.12505627732
             }
           ]
         },
@@ -54,7 +54,7 @@
             "decimals0": 6,
             "decimals1": 18
           },
-          "value": 18831.779242
+          "value": 18838.121708
         },
         {
           "type": "RWA",
@@ -100,7 +100,7 @@
     }
   },
   "burnStats": {
-    "generatedAt": "2026-12-11T03:38:01.038Z",
+    "generatedAt": "2026-12-11T04:57:57.270Z",
     "data": {
       "ethereum": {
         "balances": {
@@ -122,7 +122,7 @@
     }
   },
   "vaultTvl": {
-    "generatedAt": "2026-12-11T03:38:01.038Z",
+    "generatedAt": "2026-12-11T04:57:57.270Z",
     "data": {
       "vaults": [
         {
