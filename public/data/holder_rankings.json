@@ -5,14 +5,14 @@
       "rank": 1,
       "holder": "0x85001cc4867c5e1c22da4b79bb8852b9e2a06da0",
       "chainsHolding": 1,
-      "totalIxs": "81,642,965.53",
+      "totalIxs": "81,644,621.21",
       "label": "Migration Contract"
     },
     {
       "rank": 2,
       "holder": "0x21dd761cac8461a68344f40d2f12e172a18a297f",
       "chainsHolding": 1,
-      "totalIxs": "10,560,643.57",
+      "totalIxs": "10,558,987.89",
       "label": "Nexera Bridge"
     },
     {
@@ -47,7 +47,7 @@
       "rank": 7,
       "holder": "0xc09bf2b1bc8725903c509e8caeef9190857215a8",
       "chainsHolding": 1,
-      "totalIxs": "3,292,495.33",
+      "totalIxs": "3,300,423.24",
       "label": "Uniswap V2"
     },
     {
@@ -96,7 +96,7 @@
       "rank": 14,
       "holder": "0xd53e31924d0cfda200769ba80ae6b383dfec92bb",
       "chainsHolding": 1,
-      "totalIxs": "1,047,918.89",
+      "totalIxs": "1,039,990.97",
       "label": null
     },
     {
@@ -110,7 +110,7 @@
       "rank": 16,
       "holder": "0x0bcaebeeee604443feb6d5314a726626a858ebd3",
       "chainsHolding": 1,
-      "totalIxs": "781,112.20",
+      "totalIxs": "781,351.75",
       "label": "Contract"
     },
     {
@@ -159,7 +159,7 @@
       "rank": 23,
       "holder": "0xd22a820dc52f1cacea7a5c86da16757f434f43c6",
       "chainsHolding": 1,
-      "totalIxs": "629,003.21",
+      "totalIxs": "628,763.66",
       "label": "IXS/USDC Base"
     },
     {
@@ -4203,6 +4203,6 @@
     }
   ],
   "totalRowCount": 11631,
-  "lastRefreshed": "2026-12-11T10:18:04.692Z",
+  "lastRefreshed": "2026-12-11T11:37:57.275Z",
   "source": "rpc-snapshot"
 }
