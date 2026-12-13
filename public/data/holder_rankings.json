@@ -5,7 +5,7 @@
       "rank": 1,
       "holder": "0x85001cc4867c5e1c22da4b79bb8852b9e2a06da0",
       "chainsHolding": 1,
-      "totalIxs": "88,164,412.24",
+      "totalIxs": "88,840,323.57",
       "label": "Migration Contract"
     },
     {
@@ -19,7 +19,7 @@
       "rank": 3,
       "holder": "0x000000000004444c5dc75cb358380d2e3de08a90",
       "chainsHolding": 1,
-      "totalIxs": "6,350,474.79",
+      "totalIxs": "6,355,989.51",
       "label": "Uniswap V4"
     },
     {
@@ -40,7 +40,7 @@
       "rank": 6,
       "holder": "0xc09bf2b1bc8725903c509e8caeef9190857215a8",
       "chainsHolding": 1,
-      "totalIxs": "3,350,974.62",
+      "totalIxs": "3,352,204.12",
       "label": "Uniswap V2"
     },
     {
@@ -52,16 +52,16 @@
     },
     {
       "rank": 8,
-      "holder": "0x93ede478a11cdb44af148abe8cbad1c70f44a626",
+      "holder": "0x4492b21337f0664829a991da4c8aa7e686e24a23",
       "chainsHolding": 1,
-      "totalIxs": "2,138,733.86",
+      "totalIxs": "1,600,000.05",
       "label": null
     },
     {
       "rank": 9,
-      "holder": "0x4492b21337f0664829a991da4c8aa7e686e24a23",
+      "holder": "0x93ede478a11cdb44af148abe8cbad1c70f44a626",
       "chainsHolding": 1,
-      "totalIxs": "1,600,000.05",
+      "totalIxs": "1,462,822.53",
       "label": null
     },
     {
@@ -96,14 +96,14 @@
       "rank": 14,
       "holder": "0xd53e31924d0cfda200769ba80ae6b383dfec92bb",
       "chainsHolding": 1,
-      "totalIxs": "867,939.03",
+      "totalIxs": "862,883.58",
       "label": null
     },
     {
       "rank": 15,
       "holder": "0x0bcaebeeee604443feb6d5314a726626a858ebd3",
       "chainsHolding": 1,
-      "totalIxs": "782,695.30",
+      "totalIxs": "780,612.21",
       "label": "Contract"
     },
     {
@@ -152,7 +152,7 @@
       "rank": 22,
       "holder": "0xd22a820dc52f1cacea7a5c86da16757f434f43c6",
       "chainsHolding": 1,
-      "totalIxs": "633,033.50",
+      "totalIxs": "631,836.52",
       "label": "IXS/USDC Base"
     },
     {
@@ -4203,6 +4203,6 @@
     }
   ],
   "totalRowCount": 11619,
-  "lastRefreshed": "2026-12-13T04:47:54.725Z",
+  "lastRefreshed": "2026-12-13T06:07:55.343Z",
   "source": "rpc-snapshot"
 }
