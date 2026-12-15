@@ -111,7 +111,9 @@ export async function rpcCall<T = string>(
         });
 
         if (!resp.ok) {
-          throw new Error(`HTTP ${resp.status} ${resp.statusText}`);
+          const error = new Error(`HTTP ${resp.status} ${resp.statusText}`);
+          if (resp.status === 429) Object.assign(error, { retryAfter: resp.headers?.get('retry-after') });
+          throw error;
         }
 
         const data = (await resp.json()) as {

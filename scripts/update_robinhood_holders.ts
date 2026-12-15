@@ -3,7 +3,7 @@ import path from 'node:path';
 import { ROBINHOOD } from '../lib/robinhoodConfig';
 import { robinhoodRankings, type RobinhoodHolderSnapshot } from '../lib/robinhoodHolders';
 import { executeMulticall3WithRpcUrls, type Multicall3Call } from '../lib/multicall3';
-import { rpcCall } from '../lib/rpc';
+import { isTransientErrorMessage, rpcCall, sleep } from '../lib/rpc';
 
 const OUTPUT = path.join(__dirname, '../data/robinhood_holders.json');
 const TRANSFER = '0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef';
@@ -19,11 +19,39 @@ function quantity(input: unknown) {
   return Number(input);
 }
 
+// The public endpoint can throttle a burst from a fast CI runner. Space out
+// the sequential reads and share a bounded retry allowance across the whole
+// refresh. Retry only the failed read, with the original block and arguments.
+export function createHolderRpcPacer(wait = sleep) {
+  let first = true;
+  let remainingBackoff = 18_000;
+  return async function paced<T>(read: () => Promise<T>): Promise<T> {
+    if (!first) await wait(750);
+    first = false;
+    for (let attempt = 0; ; attempt++) {
+      try {
+        return await read();
+      } catch (error) {
+        if (attempt >= 2 || !(error instanceof Error) ||
+            !(isTransientErrorMessage(error.message) || /too many requests/i.test(error.message))) throw error;
+        const header = 'retryAfter' in error && typeof error.retryAfter === 'string' ? error.retryAfter.trim() : '';
+        const requested = /^\d+$/.test(header) ? Number(header) * 1000 : Date.parse(header) - Date.now();
+        const delay = Math.max(3000 * 2 ** attempt, requested || 0);
+        if (delay > remainingBackoff) throw error;
+        remainingBackoff -= delay;
+        await wait(delay);
+      }
+    }
+  };
+}
+
 function createReader() {
   // Keep the large L2 log ranges off the legacy Alchemy transfer indexer.
   const urls = [...new Set([process.env.ROBINHOOD_RPC_URL?.trim() || '', ROBINHOOD.publicRpc].filter(Boolean))];
+  const pace = createHolderRpcPacer();
+  // Disable the transport's fast retries here so they never stack with CI retries.
   const request = (method: string, params: unknown[]) =>
-    rpcCall<unknown>(urls, { jsonrpc: '2.0', id: 1, method, params });
+    pace(() => rpcCall<unknown>(urls, { jsonrpc: '2.0', id: 1, method, params }, 0));
   return {
     async block(tag: string) {
       const block = await request('eth_getBlockByNumber', [tag, false]) as Record<string, unknown>;
@@ -36,7 +64,7 @@ function createReader() {
       address: ROBINHOOD.token, topics: [TRANSFER], fromBlock: hex(from), toBlock: hex(to),
     }]),
     async read(calls: Multicall3Call[], tag: string) {
-      const results = await executeMulticall3WithRpcUrls(urls, calls, tag);
+      const results = await pace(() => executeMulticall3WithRpcUrls(urls, calls, tag, 0));
       return results.map(({ success, returnData }) => {
         if (!success || !/^0x[0-9a-f]{64}$/i.test(returnData)) throw new Error('Invalid IXS multicall result');
         return BigInt(returnData);

@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { ROBINHOOD } from '../lib/robinhoodConfig';
 import { robinhoodRankings, type RobinhoodHolderSnapshot } from '../lib/robinhoodHolders';
-import { collectRobinhoodHolders } from '../scripts/update_robinhood_holders';
+import { collectRobinhoodHolders, createHolderRpcPacer } from '../scripts/update_robinhood_holders';
+import { rpcCall } from '../lib/rpc';
 import type { Multicall3Call } from '../lib/multicall3';
 
 const address = (n: number) => `0x${n.toString(16).padStart(40, '0')}`;
@@ -11,6 +12,44 @@ const b = address(2);
 const hash = `0x${'d'.repeat(64)}`;
 const timestamp = Math.floor(Date.now() / 1000);
 const one = 10n ** 18n;
+
+test('Robinhood throttling respects Retry-After and retries only the pinned request', async (t) => {
+  const waits: number[] = [];
+  const pace = createHolderRpcPacer(async (ms) => { waits.push(ms); });
+  const requests: string[] = [];
+  t.mock.method(globalThis, 'fetch', async (_url: string, init: RequestInit) => {
+    requests.push(String(init.body));
+    if (requests.length === 2) return new Response(null, { status: 429, headers: { 'Retry-After': '5' } });
+    if (requests.length === 3) return Response.json({ error: { message: 'Too many requests' } });
+    return Response.json({ result: '0x78' });
+  });
+  const request = (tag: string) => pace(() => rpcCall(['https://rpc.invalid'], {
+    method: 'eth_getBlockByNumber', params: [tag, false],
+  }, 0));
+  await request('finalized');
+  assert.equal(await request('0x78'), '0x78');
+  assert.deepEqual(waits, [750, 5000, 6000]);
+  assert.equal(requests.length, 4);
+  assert.deepEqual(requests.slice(1), Array(3).fill(requests[1]));
+  assert.notEqual(requests[0], requests[1]);
+});
+
+test('Robinhood backoff is bounded across requests and permanent errors fail immediately', async () => {
+  const waits: number[] = [];
+  const pace = createHolderRpcPacer(async (ms) => { waits.push(ms); });
+  await assert.rejects(pace(async () => { throw new Error('Invalid RPC result'); }), /Invalid/);
+  assert.deepEqual(waits, []);
+  const throttled = async () => { throw new Error('HTTP 429'); };
+  await assert.rejects(pace(throttled), /429/);
+  await assert.rejects(pace(throttled), /429/);
+  await assert.rejects(pace(throttled), /429/);
+  assert.deepEqual(waits, [750, 3000, 6000, 750, 3000, 6000, 750]);
+  const another = createHolderRpcPacer(async () => { assert.fail('must not retry before Retry-After'); });
+  await assert.rejects(another(async () => {
+    throw Object.assign(new Error('HTTP 429'), { retryAfter: '120' });
+  }), /429/);
+});
+
 function snapshot(raw: Record<string, bigint>): RobinhoodHolderSnapshot {
   return {
     chainId: 4663, token: ROBINHOOD.token, blockNumber: 120, blockHash: hash, finalizedBlock: 110,
@@ -32,6 +71,27 @@ test('native ranks use raw units, deterministic ties and only Robinhood labels a
     [b, '1.00', 2, null], [a, '1.00', 3, null], [migration, '1.00', 4, null],
   ]);
   assert.ok(result.rows.every((row) => row.chainsHolding === 1));
+});
+
+test('Robinhood names and contract markers follow addresses without affecting rank, count or amount', () => {
+  const migration = '0x358201f49bb186771d79299802fea636ea1b2a27';
+  const unlabeledContract = '0x0e867974275cd31c25015c2753c9d75f9f355379';
+  const delegated = '0x877bb16f265e7d2771a217da50f94cd5d2aca46e';
+  const namedWallet = '0x11f81bf5ad3f7e373adcacfc59940b1eb4e6f3da';
+  const balances = {
+    [a]: 6n * one, [delegated]: 5n * one, [namedWallet]: 4n * one,
+    [unlabeledContract]: 3n * one, [ROBINHOOD.poolManager]: 2n * one, [migration]: one,
+  };
+  const result = robinhoodRankings(snapshot(balances));
+  assert.equal(result.totalRowCount, 6);
+  assert.deepEqual(result.rows.map(({ rank, totalIxs, isContract, label }) => [rank, totalIxs, isContract, label]), [
+    [1, '6.00', false, null], [2, '5.00', false, null], [3, '4.00', false, 'ixswaptop20.eth'],
+    [4, '3.00', true, null], [5, '2.00', true, 'Uniswap V4'], [6, '1.00', true, 'IXS Migration'],
+  ]);
+  const moved = robinhoodRankings(snapshot({ ...balances, [migration]: 7n * one }));
+  assert.equal(moved.rows[0].label, 'IXS Migration');
+  assert.equal(moved.rows[0].isContract, true);
+  assert.equal(moved.rows[1].label, null);
 });
 
 test('the total includes eligible holders beyond the published ranking', () => {

@@ -1,5 +1,6 @@
 import { formatTokenAmount } from '../scripts/holder_amount';
 import { ROBINHOOD } from './robinhoodConfig';
+import { robinhoodHolderLabel } from './robinhoodHolderLabels';
 
 export interface RobinhoodHolderSnapshot {
   chainId: number;
@@ -55,7 +56,7 @@ export function robinhoodRankings(snapshot: RobinhoodHolderSnapshot) {
       holder,
       chainsHolding: 1,
       totalIxs: formatTokenAmount(amount, 18),
-      label: holder === ROBINHOOD.poolManager ? 'Uniswap V4' : null,
+      ...robinhoodHolderLabel(holder),
     })),
     totalRowCount: ranked.length,
     lastRefreshed: snapshot.lastRefreshed,

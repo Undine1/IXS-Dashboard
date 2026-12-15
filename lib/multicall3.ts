@@ -35,6 +35,7 @@ export async function executeMulticall3WithRpcUrls(
   rpcUrls: string[],
   calls: Multicall3Call[],
   blockTag = 'latest',
+  maxRetries?: number,
 ): Promise<Multicall3Result[]> {
   if (calls.length === 0) return [];
 
@@ -44,7 +45,7 @@ export async function executeMulticall3WithRpcUrls(
     id: 1,
     method: 'eth_call',
     params: [{ to: target, data: encodeAggregate3Call(calls) }, blockTag],
-  });
+  }, maxRetries);
   const decoded = decodeAggregate3Result(result);
   if (decoded.length !== calls.length) {
     throw new Error(`Multicall returned ${decoded.length} results for ${calls.length} calls`);

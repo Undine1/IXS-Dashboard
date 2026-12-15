@@ -45,6 +45,7 @@ interface HolderRankingRow {
   chainsHolding: number;
   totalIxs: string;
   label?: string | null;
+  isContract?: boolean;
 }
 
 interface HolderRankingsResponse {
@@ -330,22 +331,19 @@ export default function BurnStats({
   const holderSearchNormalized = holderSearch.trim().toLowerCase();
   const baseHolderRows = hideNamedHolders
     ? holderRows
-        .filter((row) => !row.label)
+        .filter((row) => !row.label && !row.isContract)
+        .slice(0, HOLDER_DISPLAY_LIMIT)
         .map((row, index) => ({
           ...row,
           rank: index + 1,
         }))
     : holderRows.slice(0, HOLDER_DISPLAY_LIMIT);
-  const visibleHolderRows = baseHolderRows
-    .filter((row) => {
-      if (!holderSearchNormalized) {
-        return true;
-      }
-
-      const label = typeof row.label === 'string' ? row.label.toLowerCase() : '';
-      return row.holder.includes(holderSearchNormalized) || label.includes(holderSearchNormalized);
-    })
-    .slice(0, HOLDER_DISPLAY_LIMIT);
+  const visibleHolderRows = baseHolderRows.filter((row) => {
+    if (!holderSearchNormalized) return true;
+    const label = typeof row.label === 'string' ? row.label.toLowerCase() : '';
+    return row.holder.includes(holderSearchNormalized) || label.includes(holderSearchNormalized) ||
+      (row.isContract && 'contract'.includes(holderSearchNormalized));
+  });
   const holderRowsVisible = 10;
   const holderRowHeightPx = 56;
   // The column header sits outside the rows' scroll viewport, so rows can never
@@ -886,7 +884,7 @@ export default function BurnStats({
                                       amount and truncates only on real collision —
                                       long labels can no longer bleed into the
                                       amounts column on narrow screens. */}
-                                  <div className="col-span-11 flex min-w-0 items-baseline gap-2">
+                                  <div className="col-span-11 flex min-w-0 flex-wrap items-baseline gap-x-2">
                                     <button
                                       type="button"
                                       onClick={() => void handleCopyHolderAddress(row.holder)}
@@ -901,13 +899,26 @@ export default function BurnStats({
                                       <span className="shrink-0 font-mono text-sm text-current">
                                         {formatHolderAddress(row.holder)}
                                       </span>
-                                      {row.label ? (
+                                      {holderTab.id === 'combined' && row.label ? (
                                         <span className="min-w-0 truncate text-[11px] font-medium text-gray-400">
                                           {row.label}
                                         </span>
                                       ) : null}
                                     </button>
                                     <span className="shrink-0 text-right font-mono font-bold text-white">{row.totalIxs}</span>
+                                    {holderTab.id === 'robinhood' && (row.label || row.isContract) ? (
+                                      <a
+                                        href={`${ROBINHOOD.explorer}/address/${row.holder}`}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        title="View address on Robinhood Blockscout"
+                                        className="basis-full truncate pl-5 text-left text-[11px] font-medium leading-4 text-slate-300 hover:underline"
+                                      >
+                                        {row.isContract && <span className="text-teal-300">Contract</span>}
+                                        {row.isContract && row.label ? ' · ' : null}
+                                        {row.label}
+                                      </a>
+                                    ) : null}
                                   </div>
                                 </div>
                               ))}
@@ -924,7 +935,7 @@ export default function BurnStats({
                           type="text"
                           value={holderSearch}
                           onChange={(event) => setHolderSearch(event.target.value)}
-                          placeholder="0x... or name"
+                          placeholder={holderTab.id === 'robinhood' ? '0x..., name or contract' : '0x... or name'}
                           className="w-full rounded-xl border px-3 py-2 text-sm font-mono outline-none transition focus:ring-2 border-slate-600 bg-slate-900/70 text-gray-100 focus:border-cyan-400 focus:ring-cyan-800/60"
                         />
                       </label>
