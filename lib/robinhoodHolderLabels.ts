@@ -40,9 +40,21 @@ const contracts = new Map<string, string | null>([
   ['0xfee5fee50000062bd986e86502c5acdf989067a0', 'TokenJar'],
 ]);
 
-// Public explorer names and historical roles only. EIP-7702 delegation
-// does not turn a wallet into a contract. Recheck ENS names on review.
+// EIP-7702 delegation does not turn a wallet into a contract.
 const wallets = new Map([
+  // Operator-confirmed wallet numbers are independent of balance and rank.
+  ['0xd28909f3fcf18d6e9e0feb934d2ecdb312570edc', 'Development Funds 1'],
+  ['0x1c177ad7b139141d45a5c91aa522ff9d3508d682', 'Development Funds 2'],
+  ['0x84c74919014f3c1c8e4a9a20f388872922a7e260', 'Development Funds 3'],
+  ['0xf64c3ffdc6626b629302b3ce861a7d4ff50314e0', 'Development Funds 4'],
+  ['0x9ed9a7b88a1e173fb76af94598ce9bc6f9b7321f', 'Development Funds 5'],
+  ['0xd04517061d5e0ff0aa73472be2a358cd7380b6fb', 'Development Funds 6'],
+  ['0x4f4abecdbb58893d75eb2753e8ff69b488ee313e', 'Development Funds 7'],
+  ['0x7fd6042346f7ed1259a679d69256bcbb62042efd', 'Development Funds 8'],
+  ['0x6a2f6382e51a97b07d5e40a458003c79db24e248', 'Development Funds 9'],
+  ['0xe8a6796bec22104990daf70f8ba5377da05b1689', 'Development Funds 10'],
+
+  // Public explorer names and historical roles. Recheck ENS names on review.
   ['0x6b27cf95414bd327395c87f302e85d6361799208', 'Initial Migration Admin'],
   ['0x11f81bf5ad3f7e373adcacfc59940b1eb4e6f3da', 'ixswaptop20.eth'],
   ['0xbd564f813c7cb069c3214a1874b46a1607a51dca', 'marcelfleischer.eth'],
