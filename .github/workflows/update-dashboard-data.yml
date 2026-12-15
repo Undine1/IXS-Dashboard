@@ -182,6 +182,15 @@ jobs:
           HOLDER_STATE_BOOTSTRAP: ${{ steps.holder_state.outputs.bootstrap }}
         run: node ./scripts/holder_state_ref.js persist
 
+      # Independent of the three-chain ledger. A failed refresh leaves the
+      # previous Robinhood snapshot intact and does not block the other steps.
+      - name: Update Robinhood holder rankings
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        timeout-minutes: 1
+        env:
+          ROBINHOOD_RPC_URL: ${{ secrets.ROBINHOOD_RPC_URL }}
+        run: npm run update:robinhood-holders
+
       # Snapshots the on-demand chain reads (pool reserve valuations, burn
       # balances, and vault TVL) so the Vercel routes serve a deployment-baked file instead
       # of fanning out RPC calls per request. Sections that fail to refresh
@@ -214,7 +223,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          if git status --porcelain | grep -qE 'public/data/(pool_volume|pool_volume_checkpoint|holder_rankings|onchain_snapshot)\.json|data/scheduler_control\.json'; then
+          if git status --porcelain | grep -qE 'public/data/(pool_volume|pool_volume_checkpoint|holder_rankings|onchain_snapshot)\.json|data/(scheduler_control|robinhood_holders)\.json'; then
+            git add data/robinhood_holders.json
             git add public/data/pool_volume.json public/data/pool_volume_checkpoint.json public/data/holder_rankings.json public/data/onchain_snapshot.json || true
             if [ -f data/scheduler_control.json ]; then git add data/scheduler_control.json; fi
             git commit -m "data: update pool volume and holder rankings [skip ci]" || echo "No changes to commit"
@@ -255,6 +265,7 @@ jobs:
             public/data/pool_volume_runs.json
             public/data/pool_volume_alert.json
             public/data/holder_rankings.json
+            data/robinhood_holders.json
             public/data/onchain_snapshot.json
             data/holder_rankings_state.json
             data/rpc_usage.json

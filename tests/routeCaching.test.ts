@@ -3,6 +3,7 @@ import path from 'node:path';
 import { afterEach, test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as holderRankingsRoute from '../app/api/holderRankings/route';
+import * as robinhoodHoldersRoute from '../app/api/holderRankings/robinhood/route';
 import * as poolVolumeRoute from '../app/api/poolVolume/route';
 import * as poolsRoute from '../app/api/pools/route';
 import * as burnStatsRoute from '../app/api/burnStats/route';
@@ -18,7 +19,7 @@ afterEach(() => {
 });
 
 test('only deployment-baked API routes are configured for immutable prerendering', () => {
-  for (const route of [holderRankingsRoute, poolVolumeRoute, syncStatusRoute]) {
+  for (const route of [holderRankingsRoute, robinhoodHoldersRoute, poolVolumeRoute, syncStatusRoute]) {
     assert.equal(route.runtime, 'nodejs');
     assert.equal(route.dynamic, 'force-static');
     assert.equal(route.revalidate, false);
@@ -93,6 +94,18 @@ test('static holder rankings route preserves the baked snapshot contract', async
   assert.equal(payload.rows.length, raw.rows.length);
   assert.equal(payload.totalRowCount, raw.totalRowCount);
   assert.equal(payload.lastRefreshed, raw.lastRefreshed);
+  assert.deepEqual(payload.rows, raw.rows, 'native balances never change the legacy ranking');
+});
+
+test('Robinhood route serves only a separate, deployment-baked native ranking', async () => {
+  const response = robinhoodHoldersRoute.GET();
+  const payload = await response.json();
+  assert.equal(response.headers.get('vercel-cdn-cache-control'), 'public, max-age=31536000, immutable');
+  assert.equal(payload.chainId, 4663);
+  assert.equal(payload.token, '0xdcd7face6a1d0bdd0665ea1b0842fc9ce797862b');
+  assert.equal(payload.balances, undefined);
+  assert.equal(new Set(payload.rows.map((row: { holder: string }) => row.holder)).size, payload.rows.length);
+  assert.equal(payload.rows.length, Math.min(600, payload.totalRowCount));
 });
 
 test('static pool volume route preserves pools and reports the baked timestamp', async () => {

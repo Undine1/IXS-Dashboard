@@ -12,6 +12,7 @@
     "typecheck:scheduler": "tsc --noEmit -p workers/scheduler/tsconfig.json && tsc --noEmit --allowJs --checkJs --strict --target ES2022 --module commonjs --skipLibCheck scripts/check_dashboard_refresh.js scripts/ping_backup_rpc.js scripts/holder_state_ref.js",
     "verify:pool-meta": "tsx ./scripts/verify_pool_meta.ts",
     "update:holder-rankings": "node ./scripts/update_holder_rankings.js",
+    "update:robinhood-holders": "tsx ./scripts/update_robinhood_holders.ts",
     "update:onchain-snapshot": "tsx ./scripts/update_onchain_snapshot.ts"
   },
   "dependencies": {

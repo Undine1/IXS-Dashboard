@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const { addThousandsSeparators, formatTokenAmount } = require('./holder_amount');
 const {
   createProviderRangeCeilingTracker,
   chooseRetryRangeCeiling,
@@ -977,23 +978,6 @@ function applyAssetTransfer(state, chain, transfer) {
       : 0n;
 
   return applyTransferDelta(state, chain, from, to, rawValue);
-}
-
-function addThousandsSeparators(value) {
-  return value.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-}
-
-function formatTokenAmount(rawValue, decimals, fractionDigits = 2) {
-  const raw = BigInt(rawValue);
-  const negative = raw < 0n;
-  const absolute = negative ? -raw : raw;
-  const base = 10n ** BigInt(decimals);
-  const fractionBase = 10n ** BigInt(fractionDigits);
-  const rounded = (absolute * fractionBase + base / 2n) / base;
-  const whole = rounded / fractionBase;
-  const fraction = (rounded % fractionBase).toString().padStart(fractionDigits, '0');
-
-  return `${negative ? '-' : ''}${addThousandsSeparators(whole.toString())}.${fraction}`;
 }
 
 function createDefaultState() {

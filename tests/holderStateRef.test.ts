@@ -200,7 +200,7 @@ test('workflow reserves persistence time and gates holders without blocking inde
   assert.ok(step('Restore holder rankings state').includes('id: holder_state'));
   assert.ok(step('Run holder rankings updater').includes("steps.holder_state.outputs.ready == 'true'"));
   assert.ok(step('Persist holder rankings state').includes('HOLDER_STATE_EXPECTED_SHA:'));
-  for (const name of ['Update on-chain snapshot', 'Commit updated data files', 'Upload run artifacts']) {
+  for (const name of ['Update Robinhood holder rankings', 'Update on-chain snapshot', 'Commit updated data files', 'Upload run artifacts']) {
     assert.ok(step(name).includes('!cancelled()'));
     assert.ok(!step(name).includes('steps.holder_state.outputs.ready'));
   }

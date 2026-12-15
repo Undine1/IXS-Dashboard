@@ -48,11 +48,65 @@ interface HolderRankingRow {
 }
 
 interface HolderRankingsResponse {
-  ok?: boolean;
-  rows?: HolderRankingRow[];
-  totalRowCount?: number;
-  lastRefreshed?: string | null;
-  error?: string;
+  ok: boolean;
+  rows: HolderRankingRow[];
+  totalRowCount: number;
+  lastRefreshed: string | null;
+  chainId?: number;
+  token?: string;
+}
+
+const HOLDER_TABS = [
+  { id: 'combined', label: 'Combined', networks: ['ethereum', 'polygon', 'base'], url: '/api/holderRankings' },
+  { id: 'robinhood', label: 'Robinhood Chain', networks: ['robinhood'], url: '/api/holderRankings/robinhood' },
+] as const;
+type HolderTab = typeof HOLDER_TABS[number];
+type HolderData = { snapshot?: HolderRankingsResponse; error?: string };
+
+function useHolderRankings(tab: HolderTab) {
+  const [results, setResults] = useState<Partial<Record<HolderTab['id'], HolderData>>>({});
+  const lastFetch = useRef({ combined: 0, robinhood: 0 });
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const interval = 5 * 60 * 1000;
+    let timer: ReturnType<typeof setTimeout>;
+    async function refresh() {
+      try {
+        const response = await fetch(tab.url, { signal: controller.signal });
+        if (!response.ok) throw new Error();
+        const snapshot: HolderRankingsResponse = await response.json();
+        const correctToken = tab.id === 'robinhood'
+          ? snapshot.chainId === ROBINHOOD.chainId && snapshot.token === ROBINHOOD.token
+          : snapshot.chainId === undefined;
+        if (!correctToken || !snapshot.ok || !Array.isArray(snapshot.rows) ||
+            !Number.isSafeInteger(snapshot.totalRowCount) || snapshot.totalRowCount < snapshot.rows.length) {
+          throw new Error();
+        }
+        if (controller.signal.aborted) return;
+        lastFetch.current[tab.id] = Date.now();
+        setResults((previous) => ({ ...previous, [tab.id]: { snapshot } }));
+      } catch {
+        if (controller.signal.aborted) return;
+        setResults((previous) => ({
+          ...previous,
+          [tab.id]: { ...previous[tab.id], error: `Unable to refresh ${tab.label} holder rankings.` },
+        }));
+      }
+      timer = setTimeout(refresh, interval);
+    }
+
+    // Load Robinhood only on selection and reuse each tab's recent snapshot.
+    const remaining = lastFetch.current[tab.id] + interval - Date.now();
+    if (remaining > 0) timer = setTimeout(refresh, remaining);
+    else void refresh();
+    return () => {
+      controller.abort();
+      clearTimeout(timer);
+    };
+  }, [tab]);
+
+  return results[tab.id];
 }
 
 // The UI shows a top 500. The snapshot file intentionally holds 600 (see
@@ -70,7 +124,7 @@ function toFiniteNumberOrNull(value: unknown): number | null {
   return null;
 }
 
-function formatNavUpdatedAt(value: string | null | undefined): string | null {
+function formatUpdatedAt(value: string | null | undefined): string | null {
   if (!value) return null;
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return null;
@@ -186,12 +240,15 @@ export default function BurnStats({
   const [showLaunchpadDeals, setShowLaunchpadDeals] = useState<boolean>(false);
   const [showPlatformVolume, setShowPlatformVolume] = useState<boolean>(false);
   const [showHolderRankings, setShowHolderRankings] = useState<boolean>(false);
+  const [holderTab, setHolderTab] = useState<HolderTab>(HOLDER_TABS[0]);
+  const holderData = useHolderRankings(holderTab);
+  const holderRows = holderData?.snapshot?.rows ?? [];
+  const holderTotalRowCount = holderData?.snapshot?.totalRowCount ?? null;
+  const holderLoading = !holderData;
+  const holderError = holderData?.error;
+  const holderUpdated = formatUpdatedAt(holderData?.snapshot?.lastRefreshed);
   const [holderSearch, setHolderSearch] = useState<string>('');
   const [hideNamedHolders, setHideNamedHolders] = useState<boolean>(false);
-  const [holderRows, setHolderRows] = useState<HolderRankingRow[]>([]);
-  const [holderTotalRowCount, setHolderTotalRowCount] = useState<number | null>(null);
-  const [holderLoading, setHolderLoading] = useState<boolean>(true);
-  const [holderError, setHolderError] = useState<string | null>(null);
   const [copiedHolderAddress, setCopiedHolderAddress] = useState<string | null>(null);
   // Map of per-pool volumes keyed by lowercased pool address (or null when explicitly N/A)
   const [poolVolumeMap, setPoolVolumeMap] = useState<Record<string, number | null> | null>(null);
@@ -262,50 +319,13 @@ export default function BurnStats({
     return () => clearInterval(interval);
   }, []);
 
-  useEffect(() => {
-    let cancelled = false;
-
-    const fetchHolderRankings = async () => {
-      setHolderLoading(true);
-      setHolderError(null);
-      try {
-        // No cache-busting: the route is CDN-cached and refreshed data only
-        // arrives via a redeploy (which purges the edge cache), so polls are
-        // served from the edge at no freshness cost.
-        const response = await fetch('/api/holderRankings');
-        const payload = (await response.json()) as HolderRankingsResponse;
-        if (!response.ok || !payload.ok) {
-          const message = payload?.error || 'Unable to load holder rankings';
-          if (!cancelled) setHolderError(message);
-          if (!cancelled) setHolderRows([]);
-          if (!cancelled) setHolderTotalRowCount(null);
-          return;
-        }
-
-        if (!cancelled) {
-          const rows = Array.isArray(payload.rows) ? payload.rows : [];
-          const totalRowCount = toFiniteNumberOrNull(payload.totalRowCount);
-          setHolderRows(rows);
-          setHolderTotalRowCount(totalRowCount !== null ? Math.max(rows.length, Math.floor(totalRowCount)) : rows.length);
-        }
-      } catch {
-        if (!cancelled) {
-          setHolderError('Unable to load holder rankings');
-          setHolderRows([]);
-          setHolderTotalRowCount(null);
-        }
-      } finally {
-        if (!cancelled) setHolderLoading(false);
-      }
-    };
-
-    fetchHolderRankings();
-    const interval = setInterval(fetchHolderRankings, 5 * 60 * 1000);
-    return () => {
-      cancelled = true;
-      clearInterval(interval);
-    };
-  }, []);
+  function selectHolderTab(tab: HolderTab) {
+    if (tab.id === holderTab.id) return;
+    setHolderTab(tab);
+    setHolderSearch('');
+    setHideNamedHolders(false);
+    setCopiedHolderAddress(null);
+  }
 
   const holderSearchNormalized = holderSearch.trim().toLowerCase();
   const baseHolderRows = hideNamedHolders
@@ -714,7 +734,7 @@ export default function BurnStats({
                           </div>
                           <div className={insetListClass}>
                             {tvlVaults.length ? tvlVaults.map((entry) => {
-                              const navUpdatedAt = formatNavUpdatedAt(entry.navUpdatedAt);
+                              const navUpdatedAt = formatUpdatedAt(entry.navUpdatedAt);
                               return (
                                 <div key={entry.address} className={insetDetailRowClass}>
                                   <div className={`flex items-center ${LAYOUT.itemGap}`}>
@@ -749,11 +769,13 @@ export default function BurnStats({
                   }`}
                 >
                   <CardRail gradientClass="from-red-600 via-red-500 to-orange-400" roundedClass="rounded-t-2xl" />
-                  <p className="text-sm font-semibold text-teal-400 text-center">Holder Rankings</p>
+                  <p className="text-sm font-semibold text-teal-400 text-center">
+                    {holderTab.id === 'robinhood' ? 'Robinhood Chain Holder Rankings' : 'Holder Rankings'}
+                  </p>
                   <div className="flex-1 flex items-center justify-center">
                     <div className="flex flex-col items-center gap-1 text-center">
                       <span className="text-3xl font-bold text-white">
-                        {holderLoading ? 'Syncing...' : 'Top 500'}
+                        {holderLoading ? 'Syncing...' : holderData.snapshot ? 'Top 500' : 'Unavailable'}
                       </span>
                       {!holderLoading && holderTotalRowCount !== null ? (
                         <span className="text-xs font-medium uppercase tracking-[0.14em] text-gray-400">
@@ -768,19 +790,61 @@ export default function BurnStats({
                   </span>
                 </button>
                 <CollapsiblePanel open={showHolderRankings}>
-                  <div className="bg-transparent overflow-hidden flex flex-col z-0 mt-0">
-                    <div className="p-4 space-y-3">
+                  <div inert={!showHolderRankings} className="bg-transparent overflow-hidden flex flex-col z-0 mt-0 p-4 gap-3">
+                    <div role="tablist" aria-label="Holder networks" className="grid grid-cols-2 gap-1 rounded-xl border border-slate-700 bg-slate-900/60 p-1">
+                      {HOLDER_TABS.map((tab) => (
+                        <button
+                          key={tab.id}
+                          id={`holders-${tab.id}`}
+                          type="button"
+                          role="tab"
+                          aria-selected={holderTab.id === tab.id}
+                          aria-controls="holder-rankings-panel"
+                          tabIndex={holderTab.id === tab.id ? 0 : -1}
+                          onClick={() => selectHolderTab(tab)}
+                          onKeyDown={(event) => {
+                            if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+                            event.preventDefault();
+                            const next = event.key === 'Home' ? HOLDER_TABS[0] : event.key === 'End' ? HOLDER_TABS[1]
+                              : HOLDER_TABS[tab.id === 'combined' ? 1 : 0];
+                            selectHolderTab(next);
+                            document.getElementById(`holders-${next.id}`)?.focus();
+                          }}
+                          className={`flex min-w-0 items-center justify-center gap-1.5 rounded-lg px-1 py-2.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-cyan-400 ${
+                            holderTab.id === tab.id ? 'bg-slate-700 text-teal-300 shadow-sm' : 'text-slate-300 hover:bg-slate-800'
+                          }`}
+                        >
+                          <span className="flex -space-x-1.5 shrink-0" aria-hidden>
+                            {tab.networks.map((network) => (
+                              <span key={network} className="overflow-hidden rounded-full bg-slate-900 ring-1 ring-slate-800">
+                                <ChainIcon network={network} alt="" />
+                              </span>
+                            ))}
+                          </span>
+                          {tab.label}
+                        </button>
+                      ))}
+                    </div>
+                    <div key={holderTab.id} id="holder-rankings-panel" role="tabpanel" aria-labelledby={`holders-${holderTab.id}`} aria-busy={holderLoading} className="space-y-3">
                       {holderError ? (
-                        <div className="rounded-lg border px-3 py-2 text-sm border-rose-800/70 bg-rose-950/25 text-rose-300">
+                        <div role="status" className="rounded-lg border px-3 py-2 text-sm border-rose-800/70 bg-rose-950/25 text-rose-300">
                           {holderError}
                         </div>
                       ) : null}
 
-                      <div className="flex items-center justify-end">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="text-xs text-slate-300">
+                          {holderTab.id === 'combined' ? 'Ethereum, Polygon & Base' : (
+                            <a className="text-cyan-400 hover:underline" target="_blank" rel="noopener noreferrer"
+                              href={`${ROBINHOOD.explorer}/token/${ROBINHOOD.token}?tab=holders`}>Native IXS</a>
+                          )}
+                          {holderUpdated && <div className="mt-0.5 text-[11px] text-slate-400">{holderUpdated} UTC</div>}
+                        </div>
                         <button
                           type="button"
+                          aria-pressed={hideNamedHolders}
                           onClick={() => setHideNamedHolders((current) => !current)}
-                          className={`rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors ${
+                          className={`shrink-0 rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors ${
                             hideNamedHolders
                               ? 'border-slate-200 bg-slate-100 text-slate-900'
                               : 'border-slate-700 bg-slate-800/70 text-gray-300 hover:bg-slate-700/90'
@@ -808,7 +872,7 @@ export default function BurnStats({
                         >
                           {holderLoading ? (
                             <div className="p-4 text-sm text-gray-400">Loading holder rankings...</div>
-                          ) : visibleHolderRows.length === 0 ? (
+                          ) : !holderData.snapshot ? null : visibleHolderRows.length === 0 ? (
                             <div className="p-4 text-sm text-gray-400">No holders found for that search.</div>
                           ) : (
                             <div>

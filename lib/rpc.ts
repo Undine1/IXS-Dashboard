@@ -1,4 +1,5 @@
 import type { ChainNetwork } from '@/types';
+import { ROBINHOOD } from './robinhoodConfig';
 
 // Shared JSON-RPC plumbing for the pools and burnStats API routes.
 // Provider priority per chain: Alchemy -> Infura -> (Base only) Chainstack.
@@ -73,19 +74,19 @@ export function getRobinhoodRpcUrls(): string[] {
     String(process.env.ROBINHOOD_RPC_URL || '').trim(),
     ALCHEMY_API_KEY ? `https://robinhood-mainnet.g.alchemy.com/v2/${ALCHEMY_API_KEY}` : '',
     // Bounded fallback only; normal traffic is served from the hourly snapshot.
-    'https://rpc.mainnet.chain.robinhood.com',
+    ROBINHOOD.publicRpc,
   ].filter(Boolean))];
 }
 
 // Posts a JSON-RPC payload, walking the provider list and retrying transient
 // failures (timeouts, 429s) with exponential backoff. Non-transient errors
 // (4xx/5xx, reverts) fail over to the next provider immediately. Returns the
-// raw `result` string.
-export async function rpcCall(
+// raw `result`. Block and log callers validate object/array responses.
+export async function rpcCall<T = string>(
   rpcUrls: string[],
   payload: Record<string, unknown>,
   maxRetries = MAX_RETRIES_PER_PROVIDER,
-): Promise<string> {
+): Promise<T> {
   if (!rpcUrls.length) {
     throw new Error('rpcCall: no RPC API key configured');
   }
@@ -114,7 +115,7 @@ export async function rpcCall(
         }
 
         const data = (await resp.json()) as {
-          result?: string;
+          result?: T;
           error?: { message?: string };
         };
 

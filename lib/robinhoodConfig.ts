@@ -2,6 +2,8 @@ import type { Pool } from '../types';
 
 export const ROBINHOOD = {
   chainId: 4663,
+  explorer: 'https://robinhoodchain.blockscout.com',
+  publicRpc: 'https://rpc.mainnet.chain.robinhood.com',
   token: '0xdcd7face6a1d0bdd0665ea1b0842fc9ce797862b',
   poolId: '0x252827c9712732983d1d720e87ff5f2d875fae840ff128c0331cce0baa6a4bf8',
   poolManager: '0x8366a39cc670b4001a1121b8f6a443a643e40951',

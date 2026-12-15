@@ -1,6 +1,8 @@
 # Holder Rankings Automation
 
-Summary of the holder rankings updater and automation in this repo.
+The dashboard defaults to the combined Ethereum, Polygon and Base ranking. The [Robinhood Chain](#robinhood-chain) tab has an independent snapshot, ranking, token denomination and count.
+
+## Combined ranking
 
 What it does
 - Pages ERC-20 transfer history for the configured IXS token contracts on Ethereum, Base, and Polygon.
@@ -146,3 +148,12 @@ Checkpoint integrity and reorg recovery
 - Reported logs must match canonical block hashes. Indexed transfers are compared with the exact multiset of hash-bound token logs for each reported block before balances change. Verified Alchemy windows are capped at 20,000 blocks, including when a larger window is configured; smaller windows remain supported.
 - Balance reconciliation and its individual fallback use the actual saved checkpoint hash with `requireCanonical`, including after partial progress. Verification caches last only for their scan phase. Entirely omitted blocks still depend on provider completeness; the detailed plan describes that limit and the added RPC reads.
 - Existing v2 balances seed the baseline only once finality covers their saved checkpoint. This reorg migration preserves those balances and cannot retroactively prove pre-migration history. The older, separate v1 accuracy migration still performs its existing rebuild; production already uses v2.
+
+## Robinhood Chain
+
+The hourly workflow runs `npm run update:robinhood-holders` independently of the combined ledger. It uses `ROBINHOOD_RPC_URL` when configured and Robinhood's [public mainnet RPC](https://docs.robinhood.com/chain/add-network-to-wallet/) as fallback. The same workflow commit publishes both rankings. No credentials or chain reads are needed in the browser.
+
+- `data/robinhood_holders.json` contains a checkpoint and raw balances for the native IXS contract on chain 4663. A refresh discovers candidates from Transfer events since the previous finalized block, including the unfinalized tail. Zeroed addresses in that tail are retained for reorg recovery. Event amounts are never added to balances.
+- The updater reads every candidate's `balanceOf` in batches of up to 250 calls at a single recent block. The public RPC may prune historical state before finality. The updater verifies the chain, token precision, head age and block hash, then requires all raw balances to sum to the contract's `totalSupply`. Failure leaves the previous file and timestamp intact.
+- The static `/api/holderRankings/robinhood` route ranks positive balances, excluding the zero address, dead address and native token contract. Ties use ascending address order. Only the known Robinhood PoolManager is labeled. The total counts all eligible holders and the public list includes up to 600 entries to support Hide Named. The dashboard shows 500.
+- To bootstrap manually, supply a JSON array of lowercase candidate addresses and a prior finalized block with `npm run update:robinhood-holders -- addresses.json <block>`. The original seed used address discovery from [Robinhood Blockscout](https://robinhoodchain.blockscout.com/token/0xdcd7face6a1d0bdd0665ea1b0842fc9ce797862b?tab=holders). The updater only accepts balances read from the token contract and reconciled to supply. Scheduled runs use the committed snapshot directly.
