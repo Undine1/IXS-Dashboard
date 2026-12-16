@@ -5,7 +5,7 @@
       "rank": 1,
       "holder": "0x85001cc4867c5e1c22da4b79bb8852b9e2a06da0",
       "chainsHolding": 1,
-      "totalIxs": "93,114,312.67",
+      "totalIxs": "93,115,412.67",
       "label": "Migration Contract"
     },
     {
@@ -19,7 +19,7 @@
       "rank": 3,
       "holder": "0x000000000004444c5dc75cb358380d2e3de08a90",
       "chainsHolding": 1,
-      "totalIxs": "5,594,901.35",
+      "totalIxs": "5,601,883.07",
       "label": "Uniswap V4"
     },
     {
@@ -40,7 +40,7 @@
       "rank": 6,
       "holder": "0xc09bf2b1bc8725903c509e8caeef9190857215a8",
       "chainsHolding": 1,
-      "totalIxs": "3,174,794.28",
+      "totalIxs": "3,176,279.52",
       "label": "Uniswap V2"
     },
     {
@@ -178,23 +178,23 @@
     },
     {
       "rank": 26,
-      "holder": "0xd53e31924d0cfda200769ba80ae6b383dfec92bb",
-      "chainsHolding": 1,
-      "totalIxs": "505,575.85",
-      "label": null
-    },
-    {
-      "rank": 27,
       "holder": "0x6c1aa670b13f4f5de35d65085a68e30e491aa82e",
       "chainsHolding": 1,
       "totalIxs": "500,000.00",
       "label": null
     },
     {
-      "rank": 28,
+      "rank": 27,
       "holder": "0xb6bb50d15adc49b912dae1a7c6b7884dc014bc76",
       "chainsHolding": 1,
       "totalIxs": "500,000.00",
+      "label": null
+    },
+    {
+      "rank": 28,
+      "holder": "0xd53e31924d0cfda200769ba80ae6b383dfec92bb",
+      "chainsHolding": 1,
+      "totalIxs": "497,108.89",
       "label": null
     },
     {
@@ -619,16 +619,16 @@
     },
     {
       "rank": 89,
-      "holder": "0x222f781edccc4a3a8baa71068fbd6aaaf6368fb3",
-      "chainsHolding": 2,
-      "totalIxs": "195,234.59",
+      "holder": "0xd80b5d0c466de29b9023acbf24683d5083600a09",
+      "chainsHolding": 1,
+      "totalIxs": "194,303.38",
       "label": null
     },
     {
       "rank": 90,
-      "holder": "0xd80b5d0c466de29b9023acbf24683d5083600a09",
-      "chainsHolding": 1,
-      "totalIxs": "194,303.38",
+      "holder": "0x222f781edccc4a3a8baa71068fbd6aaaf6368fb3",
+      "chainsHolding": 2,
+      "totalIxs": "194,134.59",
       "label": null
     },
     {
@@ -4203,6 +4203,6 @@
     }
   ],
   "totalRowCount": 11578,
-  "lastRefreshed": "2026-12-16T20:38:00.920Z",
+  "lastRefreshed": "2026-12-16T22:07:57.954Z",
   "source": "rpc-snapshot"
 }
