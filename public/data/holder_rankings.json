@@ -5,7 +5,7 @@
       "rank": 1,
       "holder": "0x85001cc4867c5e1c22da4b79bb8852b9e2a06da0",
       "chainsHolding": 1,
-      "totalIxs": "93,113,312.67",
+      "totalIxs": "93,114,312.67",
       "label": "Migration Contract"
     },
     {
@@ -19,7 +19,7 @@
       "rank": 3,
       "holder": "0x000000000004444c5dc75cb358380d2e3de08a90",
       "chainsHolding": 1,
-      "totalIxs": "5,583,759.43",
+      "totalIxs": "5,589,205.32",
       "label": "Uniswap V4"
     },
     {
@@ -82,7 +82,7 @@
       "rank": 12,
       "holder": "0x0bcaebeeee604443feb6d5314a726626a858ebd3",
       "chainsHolding": 1,
-      "totalIxs": "770,121.73",
+      "totalIxs": "770,038.14",
       "label": "Contract"
     },
     {
@@ -131,7 +131,7 @@
       "rank": 19,
       "holder": "0xd22a820dc52f1cacea7a5c86da16757f434f43c6",
       "chainsHolding": 1,
-      "totalIxs": "637,511.02",
+      "totalIxs": "632,157.59",
       "label": "IXS/USDC Base"
     },
     {
@@ -320,7 +320,7 @@
       "rank": 46,
       "holder": "0xcf99708556f3d9c3d7f441582737733f197f0601",
       "chainsHolding": 3,
-      "totalIxs": "350,106.32",
+      "totalIxs": "350,123.46",
       "label": null
     },
     {
@@ -1760,94 +1760,94 @@
     },
     {
       "rank": 252,
-      "holder": "0xc850193188448283c0a5cd9d4fba0ab01dab438b",
-      "chainsHolding": 1,
-      "totalIxs": "52,952.12",
-      "label": null
-    },
-    {
-      "rank": 253,
       "holder": "0x6042f988e7358b453d2b044295c9235afe9a3767",
       "chainsHolding": 1,
       "totalIxs": "52,595.98",
       "label": null
     },
     {
-      "rank": 254,
+      "rank": 253,
       "holder": "0xf1b1b82c05e483de8129f22c4e7a4f5ebef9f988",
       "chainsHolding": 1,
       "totalIxs": "52,580.49",
       "label": null
     },
     {
-      "rank": 255,
+      "rank": 254,
       "holder": "0xaa16838a490b798ebbc01cffb0d139c7e00c36eb",
       "chainsHolding": 1,
       "totalIxs": "52,354.31",
       "label": null
     },
     {
-      "rank": 256,
+      "rank": 255,
       "holder": "0x2fc55a642c324d323c71841dc5c77adb9be03502",
       "chainsHolding": 1,
       "totalIxs": "52,332.75",
       "label": null
     },
     {
-      "rank": 257,
+      "rank": 256,
       "holder": "0x035d1a83b14c65d9283d85f78fef1c3236b3d109",
       "chainsHolding": 1,
       "totalIxs": "52,325.57",
       "label": null
     },
     {
-      "rank": 258,
+      "rank": 257,
       "holder": "0xd04d80af48d844ddaaa64ec96cd381e144668b5d",
       "chainsHolding": 1,
       "totalIxs": "52,305.00",
       "label": null
     },
     {
-      "rank": 259,
+      "rank": 258,
       "holder": "0xbf5b9de5869e2550fa245cc08059d3d1ec98b571",
       "chainsHolding": 1,
       "totalIxs": "52,254.95",
       "label": null
     },
     {
-      "rank": 260,
+      "rank": 259,
       "holder": "0xb731a9d268327077234e6d6d52d0549273b9d287",
       "chainsHolding": 2,
       "totalIxs": "52,218.51",
       "label": null
     },
     {
-      "rank": 261,
+      "rank": 260,
       "holder": "0x6a17d82bab9eee2d199751f78e62d57815e051d2",
       "chainsHolding": 1,
       "totalIxs": "52,040.37",
       "label": null
     },
     {
-      "rank": 262,
+      "rank": 261,
       "holder": "0xae8e0a67149c2b2938005313c5cec47121d9a362",
       "chainsHolding": 1,
       "totalIxs": "52,029.05",
       "label": null
     },
     {
-      "rank": 263,
+      "rank": 262,
       "holder": "0x727997593ec7448ca8d3b76632b93c751518e1b1",
       "chainsHolding": 1,
       "totalIxs": "52,000.00",
       "label": null
     },
     {
-      "rank": 264,
+      "rank": 263,
       "holder": "0xdba994154bbd628deff3a8137c384eb8134ba0f4",
       "chainsHolding": 1,
       "totalIxs": "52,000.00",
       "label": "Contract"
+    },
+    {
+      "rank": 264,
+      "holder": "0xc850193188448283c0a5cd9d4fba0ab01dab438b",
+      "chainsHolding": 1,
+      "totalIxs": "51,952.12",
+      "label": null
     },
     {
       "rank": 265,
@@ -4203,6 +4203,6 @@
     }
   ],
   "totalRowCount": 11580,
-  "lastRefreshed": "2026-12-16T17:58:00.582Z",
+  "lastRefreshed": "2026-12-16T19:18:05.670Z",
   "source": "rpc-snapshot"
 }
