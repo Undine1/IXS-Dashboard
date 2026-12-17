@@ -26,7 +26,7 @@
       "rank": 4,
       "holder": "0x5a58505a96d1dbf8df91cb21b54419fc36e93fde",
       "chainsHolding": 1,
-      "totalIxs": "5,261,560.80",
+      "totalIxs": "5,259,276.66",
       "label": "Wormhole Bridge"
     },
     {
@@ -40,7 +40,7 @@
       "rank": 6,
       "holder": "0xc09bf2b1bc8725903c509e8caeef9190857215a8",
       "chainsHolding": 1,
-      "totalIxs": "3,202,559.00",
+      "totalIxs": "3,207,879.27",
       "label": "Uniswap V2"
     },
     {
@@ -82,7 +82,7 @@
       "rank": 12,
       "holder": "0x0bcaebeeee604443feb6d5314a726626a858ebd3",
       "chainsHolding": 1,
-      "totalIxs": "772,037.82",
+      "totalIxs": "772,998.79",
       "label": "Contract"
     },
     {
@@ -234,16 +234,16 @@
     },
     {
       "rank": 34,
-      "holder": "0xd53e31924d0cfda200769ba80ae6b383dfec92bb",
+      "holder": "0x6bc6cc16bbb577ca49f63c41a51e835f9b959b7e",
       "chainsHolding": 1,
-      "totalIxs": "438,461.98",
+      "totalIxs": "436,976.89",
       "label": null
     },
     {
       "rank": 35,
-      "holder": "0x6bc6cc16bbb577ca49f63c41a51e835f9b959b7e",
+      "holder": "0xd53e31924d0cfda200769ba80ae6b383dfec92bb",
       "chainsHolding": 1,
-      "totalIxs": "436,976.89",
+      "totalIxs": "433,141.71",
       "label": null
     },
     {
@@ -766,17 +766,17 @@
     },
     {
       "rank": 110,
+      "holder": "0xf87b839077db0e5ea5bf8b6460c8413abe72bc2b",
+      "chainsHolding": 1,
+      "totalIxs": "145,628.33",
+      "label": "Contract"
+    },
+    {
+      "rank": 111,
       "holder": "0x2966a801e77c103e105040db84d4393eb8ed5d8b",
       "chainsHolding": 1,
       "totalIxs": "144,247.18",
       "label": null
-    },
-    {
-      "rank": 111,
-      "holder": "0xf87b839077db0e5ea5bf8b6460c8413abe72bc2b",
-      "chainsHolding": 1,
-      "totalIxs": "143,970.47",
-      "label": "Contract"
     },
     {
       "rank": 112,
@@ -4203,6 +4203,6 @@
     }
   ],
   "totalRowCount": 11572,
-  "lastRefreshed": "2026-12-17T12:48:12.395Z",
+  "lastRefreshed": "2026-12-17T14:08:10.577Z",
   "source": "rpc-snapshot"
 }
