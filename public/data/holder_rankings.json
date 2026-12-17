@@ -19,7 +19,7 @@
       "rank": 3,
       "holder": "0x000000000004444c5dc75cb358380d2e3de08a90",
       "chainsHolding": 1,
-      "totalIxs": "5,562,968.82",
+      "totalIxs": "5,568,671.77",
       "label": "Uniswap V4"
     },
     {
@@ -82,7 +82,7 @@
       "rank": 12,
       "holder": "0x0bcaebeeee604443feb6d5314a726626a858ebd3",
       "chainsHolding": 1,
-      "totalIxs": "769,882.55",
+      "totalIxs": "770,142.63",
       "label": "Contract"
     },
     {
@@ -131,7 +131,7 @@
       "rank": 19,
       "holder": "0xd22a820dc52f1cacea7a5c86da16757f434f43c6",
       "chainsHolding": 1,
-      "totalIxs": "619,052.24",
+      "totalIxs": "618,792.16",
       "label": "IXS/USDC Base"
     },
     {
@@ -199,17 +199,17 @@
     },
     {
       "rank": 29,
-      "holder": "0xd53e31924d0cfda200769ba80ae6b383dfec92bb",
-      "chainsHolding": 1,
-      "totalIxs": "479,933.39",
-      "label": null
-    },
-    {
-      "rank": 30,
       "holder": "0x29065a4c1f2f20d1e263930088890d6f49fe715a",
       "chainsHolding": 1,
       "totalIxs": "478,150.00",
       "label": "Poloniex 10"
+    },
+    {
+      "rank": 30,
+      "holder": "0xd53e31924d0cfda200769ba80ae6b383dfec92bb",
+      "chainsHolding": 1,
+      "totalIxs": "474,230.44",
+      "label": null
     },
     {
       "rank": 31,
@@ -4203,6 +4203,6 @@
     }
   ],
   "totalRowCount": 11577,
-  "lastRefreshed": "2026-12-17T02:08:05.894Z",
+  "lastRefreshed": "2026-12-17T03:28:02.376Z",
   "source": "rpc-snapshot"
 }
