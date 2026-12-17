@@ -5,7 +5,7 @@
       "rank": 1,
       "holder": "0x85001cc4867c5e1c22da4b79bb8852b9e2a06da0",
       "chainsHolding": 1,
-      "totalIxs": "93,992,462.04",
+      "totalIxs": "94,018,136.56",
       "label": "Migration Contract"
     },
     {
@@ -19,7 +19,7 @@
       "rank": 3,
       "holder": "0x000000000004444c5dc75cb358380d2e3de08a90",
       "chainsHolding": 1,
-      "totalIxs": "5,716,644.55",
+      "totalIxs": "5,721,256.78",
       "label": "Uniswap V4"
     },
     {
@@ -264,7 +264,7 @@
       "rank": 38,
       "holder": "0xd53e31924d0cfda200769ba80ae6b383dfec92bb",
       "chainsHolding": 1,
-      "totalIxs": "411,426.80",
+      "totalIxs": "406,814.56",
       "label": null
     },
     {
@@ -325,45 +325,45 @@
     },
     {
       "rank": 47,
-      "holder": "0x3ee18b2214aff97000d974cf647e7c347e8fa585",
-      "chainsHolding": 1,
-      "totalIxs": "346,183.88",
-      "label": "Wormhole Bridge"
-    },
-    {
-      "rank": 48,
       "holder": "0x136f252579b43cd44d6b7c632c212592cb5e1906",
       "chainsHolding": 1,
       "totalIxs": "338,511.61",
       "label": null
     },
     {
-      "rank": 49,
+      "rank": 48,
       "holder": "0xc0c4f7929f0bc648c72fdb0e455cb97652311353",
       "chainsHolding": 2,
       "totalIxs": "335,004.77",
       "label": null
     },
     {
-      "rank": 50,
+      "rank": 49,
       "holder": "0x1c5e153c297d8dd8aa0ce17ab7b65800742640ef",
       "chainsHolding": 1,
       "totalIxs": "333,333.00",
       "label": null
     },
     {
-      "rank": 51,
+      "rank": 50,
       "holder": "0x9d3136f423593f3f0e158376bf69407c723ccfa6",
       "chainsHolding": 1,
       "totalIxs": "331,028.99",
       "label": null
     },
     {
-      "rank": 52,
+      "rank": 51,
       "holder": "0xe6e086685c24928318dd159f854dbe9db95a2245",
       "chainsHolding": 1,
       "totalIxs": "329,141.77",
       "label": null
+    },
+    {
+      "rank": 52,
+      "holder": "0x3ee18b2214aff97000d974cf647e7c347e8fa585",
+      "chainsHolding": 1,
+      "totalIxs": "320,509.37",
+      "label": "Wormhole Bridge"
     },
     {
       "rank": 53,
@@ -4203,6 +4203,6 @@
     }
   ],
   "totalRowCount": 11561,
-  "lastRefreshed": "2026-12-17T19:27:55.856Z",
+  "lastRefreshed": "2026-12-17T20:47:56.450Z",
   "source": "rpc-snapshot"
 }
