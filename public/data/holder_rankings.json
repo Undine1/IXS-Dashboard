@@ -19,7 +19,7 @@
       "rank": 3,
       "holder": "0x000000000004444c5dc75cb358380d2e3de08a90",
       "chainsHolding": 1,
-      "totalIxs": "5,762,969.75",
+      "totalIxs": "5,767,794.99",
       "label": "Uniswap V4"
     },
     {
@@ -40,7 +40,7 @@
       "rank": 6,
       "holder": "0xc09bf2b1bc8725903c509e8caeef9190857215a8",
       "chainsHolding": 1,
-      "totalIxs": "3,225,050.64",
+      "totalIxs": "3,226,897.09",
       "label": "Uniswap V2"
     },
     {
@@ -290,16 +290,16 @@
     },
     {
       "rank": 42,
-      "holder": "0xd53e31924d0cfda200769ba80ae6b383dfec92bb",
+      "holder": "0x5eb6e15675e60476f7be629070251be272418d60",
       "chainsHolding": 1,
-      "totalIxs": "359,202.78",
+      "totalIxs": "354,669.76",
       "label": null
     },
     {
       "rank": 43,
-      "holder": "0x5eb6e15675e60476f7be629070251be272418d60",
+      "holder": "0xd53e31924d0cfda200769ba80ae6b383dfec92bb",
       "chainsHolding": 1,
-      "totalIxs": "354,669.76",
+      "totalIxs": "352,531.10",
       "label": null
     },
     {
@@ -1823,7 +1823,7 @@
     },
     {
       "rank": 261,
-      "holder": "0x25b8b3a6fc57df469d96109db169ac436db6c9f4",
+      "holder": "0x516b9f3afef2fd1bc2f70d04aa49f368e41d44c6",
       "chainsHolding": 1,
       "totalIxs": "50,674.12",
       "label": null
@@ -4203,6 +4203,6 @@
     }
   ],
   "totalRowCount": 11556,
-  "lastRefreshed": "2026-12-18T07:27:53.478Z",
+  "lastRefreshed": "2026-12-18T08:48:08.626Z",
   "source": "rpc-snapshot"
 }
