@@ -40,7 +40,7 @@
       "rank": 6,
       "holder": "0xc09bf2b1bc8725903c509e8caeef9190857215a8",
       "chainsHolding": 1,
-      "totalIxs": "3,227,382.48",
+      "totalIxs": "3,229,465.00",
       "label": "Uniswap V2"
     },
     {
@@ -82,7 +82,7 @@
       "rank": 12,
       "holder": "0x0bcaebeeee604443feb6d5314a726626a858ebd3",
       "chainsHolding": 1,
-      "totalIxs": "775,416.14",
+      "totalIxs": "778,148.18",
       "label": "Contract"
     },
     {
@@ -117,7 +117,7 @@
       "rank": 17,
       "holder": "0xd22a820dc52f1cacea7a5c86da16757f434f43c6",
       "chainsHolding": 1,
-      "totalIxs": "619,782.05",
+      "totalIxs": "616,667.68",
       "label": "IXS/USDC Base"
     },
     {
@@ -325,16 +325,16 @@
     },
     {
       "rank": 47,
-      "holder": "0xd53e31924d0cfda200769ba80ae6b383dfec92bb",
+      "holder": "0x9d3136f423593f3f0e158376bf69407c723ccfa6",
       "chainsHolding": 1,
-      "totalIxs": "331,852.59",
+      "totalIxs": "331,028.99",
       "label": null
     },
     {
       "rank": 48,
-      "holder": "0x9d3136f423593f3f0e158376bf69407c723ccfa6",
+      "holder": "0xd53e31924d0cfda200769ba80ae6b383dfec92bb",
       "chainsHolding": 1,
-      "totalIxs": "331,028.99",
+      "totalIxs": "329,770.06",
       "label": null
     },
     {
@@ -4203,6 +4203,6 @@
     }
   ],
   "totalRowCount": 11540,
-  "lastRefreshed": "2026-12-18T13:59:57.172Z",
+  "lastRefreshed": "2026-12-18T15:18:14.959Z",
   "source": "rpc-snapshot"
 }
