@@ -5,7 +5,7 @@
       "rank": 1,
       "holder": "0x85001cc4867c5e1c22da4b79bb8852b9e2a06da0",
       "chainsHolding": 1,
-      "totalIxs": "99,637,963.82",
+      "totalIxs": "99,658,280.66",
       "label": "Migration Contract"
     },
     {
@@ -19,7 +19,7 @@
       "rank": 3,
       "holder": "0x000000000004444c5dc75cb358380d2e3de08a90",
       "chainsHolding": 1,
-      "totalIxs": "5,739,332.01",
+      "totalIxs": "5,743,532.89",
       "label": "Uniswap V4"
     },
     {
@@ -40,7 +40,7 @@
       "rank": 6,
       "holder": "0xc09bf2b1bc8725903c509e8caeef9190857215a8",
       "chainsHolding": 1,
-      "totalIxs": "3,220,513.72",
+      "totalIxs": "3,221,735.39",
       "label": "Uniswap V2"
     },
     {
@@ -465,30 +465,30 @@
     },
     {
       "rank": 67,
-      "holder": "0xd53e31924d0cfda200769ba80ae6b383dfec92bb",
-      "chainsHolding": 1,
-      "totalIxs": "212,338.67",
-      "label": null
-    },
-    {
-      "rank": 68,
       "holder": "0x307ff60003a0463c771ab7d7b2bc0aded3b06eb9",
       "chainsHolding": 1,
       "totalIxs": "211,686.44",
       "label": null
     },
     {
-      "rank": 69,
+      "rank": 68,
       "holder": "0xf55afd72ff6ac82106bbbe1404584be7086138fe",
       "chainsHolding": 1,
       "totalIxs": "208,726.06",
       "label": null
     },
     {
-      "rank": 70,
+      "rank": 69,
       "holder": "0x7118c959e28279d477fb5c34d8557a50dbdadd31",
       "chainsHolding": 2,
       "totalIxs": "208,527.25",
+      "label": null
+    },
+    {
+      "rank": 70,
+      "holder": "0xd53e31924d0cfda200769ba80ae6b383dfec92bb",
+      "chainsHolding": 1,
+      "totalIxs": "206,916.13",
       "label": null
     },
     {
@@ -4202,7 +4202,7 @@
       "label": null
     }
   ],
-  "totalRowCount": 11518,
-  "lastRefreshed": "2026-12-19T18:18:09.402Z",
+  "totalRowCount": 11515,
+  "lastRefreshed": "2026-12-19T19:37:57.825Z",
   "source": "rpc-snapshot"
 }
