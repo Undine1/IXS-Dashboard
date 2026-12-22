@@ -19,7 +19,7 @@
       "rank": 3,
       "holder": "0x5a58505a96d1dbf8df91cb21b54419fc36e93fde",
       "chainsHolding": 1,
-      "totalIxs": "4,193,388.80",
+      "totalIxs": "4,193,701.63",
       "label": "Wormhole Bridge"
     },
     {
@@ -33,7 +33,7 @@
       "rank": 5,
       "holder": "0xc09bf2b1bc8725903c509e8caeef9190857215a8",
       "chainsHolding": 1,
-      "totalIxs": "3,140,055.33",
+      "totalIxs": "3,151,033.79",
       "label": "Uniswap V2"
     },
     {
@@ -61,7 +61,7 @@
       "rank": 9,
       "holder": "0x0bcaebeeee604443feb6d5314a726626a858ebd3",
       "chainsHolding": 1,
-      "totalIxs": "774,951.93",
+      "totalIxs": "768,686.57",
       "label": "Contract"
     },
     {
@@ -89,7 +89,7 @@
       "rank": 13,
       "holder": "0xd22a820dc52f1cacea7a5c86da16757f434f43c6",
       "chainsHolding": 1,
-      "totalIxs": "613,284.64",
+      "totalIxs": "603,430.40",
       "label": "IXS/USDC Base"
     },
     {
@@ -458,94 +458,94 @@
     },
     {
       "rank": 66,
-      "holder": "0x3ee18b2214aff97000d974cf647e7c347e8fa585",
-      "chainsHolding": 1,
-      "totalIxs": "137,313.68",
-      "label": "Wormhole Bridge"
-    },
-    {
-      "rank": 67,
       "holder": "0xf87b839077db0e5ea5bf8b6460c8413abe72bc2b",
       "chainsHolding": 1,
-      "totalIxs": "136,815.33",
+      "totalIxs": "137,204.62",
       "label": "Contract"
     },
     {
-      "rank": 68,
+      "rank": 67,
       "holder": "0xa13b1fbcf523ad755eecc26a7c695dbe9e97415b",
       "chainsHolding": 1,
       "totalIxs": "136,034.12",
       "label": null
     },
     {
-      "rank": 69,
+      "rank": 68,
       "holder": "0xa6a30e95148c0d311ebd20434d5c0e391cf0fb29",
       "chainsHolding": 1,
       "totalIxs": "135,999.96",
       "label": null
     },
     {
-      "rank": 70,
+      "rank": 69,
       "holder": "0x69b82ed5d013dca009be91f760bab079b30d29ab",
       "chainsHolding": 1,
       "totalIxs": "135,950.05",
       "label": null
     },
     {
-      "rank": 71,
+      "rank": 70,
       "holder": "0x014f0165e8431683d8aab5368566d5e0821f1aa1",
       "chainsHolding": 1,
       "totalIxs": "135,513.76",
       "label": null
     },
     {
-      "rank": 72,
+      "rank": 71,
       "holder": "0x2d777de8d1c46a1d33c51238d978cddef03ef6fe",
       "chainsHolding": 1,
       "totalIxs": "134,286.00",
       "label": null
     },
     {
-      "rank": 73,
+      "rank": 72,
       "holder": "0x46885ae77878136dfda629db5fe75133e443c6f7",
       "chainsHolding": 2,
       "totalIxs": "133,996.55",
       "label": null
     },
     {
-      "rank": 74,
+      "rank": 73,
       "holder": "0x065a27ae088ed1ffd0f24fe3116b9697bbbc748e",
       "chainsHolding": 1,
       "totalIxs": "132,971.75",
       "label": "Contract"
     },
     {
-      "rank": 75,
+      "rank": 74,
       "holder": "0x0dbb6ce0fab49188912e900c7defaef8dff5fe66",
       "chainsHolding": 2,
       "totalIxs": "132,788.85",
       "label": null
     },
     {
-      "rank": 76,
+      "rank": 75,
       "holder": "0x48f663c42e370db6fe0d54f049f77e15025e019d",
       "chainsHolding": 1,
       "totalIxs": "132,152.81",
       "label": null
     },
     {
-      "rank": 77,
+      "rank": 76,
       "holder": "0xa7471deb0a8e0a1c5731e162c61055169990060b",
       "chainsHolding": 1,
       "totalIxs": "129,867.43",
       "label": null
     },
     {
-      "rank": 78,
+      "rank": 77,
       "holder": "0x3000d7c1c81dd174c11acab9a92d141438056e1e",
       "chainsHolding": 1,
       "totalIxs": "127,661.51",
       "label": null
+    },
+    {
+      "rank": 78,
+      "holder": "0x3ee18b2214aff97000d974cf647e7c347e8fa585",
+      "chainsHolding": 1,
+      "totalIxs": "126,121.59",
+      "label": "Wormhole Bridge"
     },
     {
       "rank": 79,
@@ -4203,6 +4203,6 @@
     }
   ],
   "totalRowCount": 11332,
-  "lastRefreshed": "2026-12-22T14:18:28.795Z",
+  "lastRefreshed": "2026-12-22T15:38:15.666Z",
   "source": "rpc-snapshot"
 }
