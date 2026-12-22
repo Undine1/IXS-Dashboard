@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import BurnStats from '@/components/BurnStats';
 import { fetchTokenBurnStatsFromAPI } from '@/lib/clientBurnService';
+import { DASHBOARD_REFRESH_MS } from '@/lib/dashboardRefresh';
 import { Pool, PoolsApiResponse, TokenBurnStats, VaultTvlResponse } from '@/types';
 
 interface SyncStatusResponse {
@@ -19,7 +20,7 @@ export default function Dashboard() {
   const [vaultTvl, setVaultTvl] = useState<VaultTvlResponse | null>(null);
   const [warnings, setWarnings] = useState<string[]>([]);
   const [lastSnapshotSyncAt, setLastSnapshotSyncAt] = useState<string | null>(null);
-  // The loading screen only gates the very first load; hourly background
+  // The loading screen only gates the very first load; background
   // refreshes keep the rendered dashboard visible.
   const initialLoadRef = useRef(true);
 
@@ -154,8 +155,7 @@ export default function Dashboard() {
     };
 
     loadData();
-    // Refresh every 1 hour
-    const interval = setInterval(loadData, 3600000);
+    const interval = setInterval(loadData, DASHBOARD_REFRESH_MS);
     return () => clearInterval(interval);
   }, []);
 

@@ -6,6 +6,7 @@ import { Pool, TokenBurnStats, TvlPrivateEntry, TvlPublicDeal, VaultTvlResponse 
 import { formatValue, formatAddress, formatUsd, formatNumber } from '@/lib/utils';
 import { PRIVATE_ENTRY as DEFAULT_PRIVATE_ENTRY, PUBLIC_DEALS as DEFAULT_PUBLIC_DEALS, TYPE_LABELS } from '@/lib/tvlConfig';
 import { getTotalSupply } from '@/lib/supply';
+import { DASHBOARD_REFRESH_MS } from '@/lib/dashboardRefresh';
 import { ROBINHOOD } from '@/lib/robinhoodConfig';
 import { POOLS } from '@/lib/poolsConfig';
 import { getTvlBreakdown } from '@/lib/tvlBreakdown';
@@ -70,7 +71,6 @@ function useHolderRankings(tab: HolderTab) {
 
   useEffect(() => {
     const controller = new AbortController();
-    const interval = 5 * 60 * 1000;
     let timer: ReturnType<typeof setTimeout>;
     async function refresh() {
       try {
@@ -94,11 +94,11 @@ function useHolderRankings(tab: HolderTab) {
           [tab.id]: { ...previous[tab.id], error: `Unable to refresh ${tab.label} holder rankings.` },
         }));
       }
-      timer = setTimeout(refresh, interval);
+      timer = setTimeout(refresh, DASHBOARD_REFRESH_MS);
     }
 
     // Load Robinhood only on selection and reuse each tab's recent snapshot.
-    const remaining = lastFetch.current[tab.id] + interval - Date.now();
+    const remaining = lastFetch.current[tab.id] + DASHBOARD_REFRESH_MS - Date.now();
     if (remaining > 0) timer = setTimeout(refresh, remaining);
     else void refresh();
     return () => {
@@ -311,12 +311,10 @@ export default function BurnStats({
     };
     fetchTvlConfig();
     fetchPoolVolume();
-    // Refresh alongside the rest of the dashboard's hourly cycle so a
-    // long-lived tab doesn't show stale platform volume.
     const interval = setInterval(() => {
       fetchTvlConfig();
       fetchPoolVolume();
-    }, 3600000);
+    }, DASHBOARD_REFRESH_MS);
     return () => clearInterval(interval);
   }, []);
 
