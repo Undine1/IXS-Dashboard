@@ -68,7 +68,7 @@
       "rank": 10,
       "holder": "0x9642b23ed1e01df1092b92641051881a322f5d4e",
       "chainsHolding": 1,
-      "totalIxs": "748,171.78",
+      "totalIxs": "747,619.51",
       "label": "MEXC 16"
     },
     {
@@ -416,17 +416,17 @@
     },
     {
       "rank": 60,
-      "holder": "0x3ee18b2214aff97000d974cf647e7c347e8fa585",
-      "chainsHolding": 1,
-      "totalIxs": "153,762.20",
-      "label": "Wormhole Bridge"
-    },
-    {
-      "rank": 61,
       "holder": "0x0b153e68e6ea447c384483fa0b1c8d56ba083b2b",
       "chainsHolding": 1,
       "totalIxs": "153,246.82",
       "label": null
+    },
+    {
+      "rank": 61,
+      "holder": "0x3ee18b2214aff97000d974cf647e7c347e8fa585",
+      "chainsHolding": 1,
+      "totalIxs": "153,220.75",
+      "label": "Wormhole Bridge"
     },
     {
       "rank": 62,
@@ -4203,6 +4203,6 @@
     }
   ],
   "totalRowCount": 11334,
-  "lastRefreshed": "2026-12-22T08:58:20.147Z",
+  "lastRefreshed": "2026-12-22T10:18:04.209Z",
   "source": "rpc-snapshot"
 }
