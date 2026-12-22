@@ -41,7 +41,9 @@ const contracts = new Map<string, string | null>([
 ]);
 
 // EIP-7702 delegation does not turn a wallet into a contract.
-const wallets = new Map([
+// Only designated project roles may name wallets. Never collect ENS names.
+type WalletRole = `Development Funds ${number}` | 'Initial Migration Admin';
+const walletRoles = new Map<string, WalletRole>([
   // Operator-confirmed wallet numbers are independent of balance and rank.
   ['0xd28909f3fcf18d6e9e0feb934d2ecdb312570edc', 'Development Funds 1'],
   ['0x1c177ad7b139141d45a5c91aa522ff9d3508d682', 'Development Funds 2'],
@@ -54,17 +56,10 @@ const wallets = new Map([
   ['0x6a2f6382e51a97b07d5e40a458003c79db24e248', 'Development Funds 9'],
   ['0xe8a6796bec22104990daf70f8ba5377da05b1689', 'Development Funds 10'],
 
-  // Public explorer names and historical roles. Recheck ENS names on review.
   ['0x6b27cf95414bd327395c87f302e85d6361799208', 'Initial Migration Admin'],
-  ['0x11f81bf5ad3f7e373adcacfc59940b1eb4e6f3da', 'ixswaptop20.eth'],
-  ['0xbd564f813c7cb069c3214a1874b46a1607a51dca', 'marcelfleischer.eth'],
-  ['0x723d788ae46b25deea783fb8b23833c12aa6db5a', 'stanbel.eth'],
-  ['0x0a90b83884870046b73441af03b76c35c1d21763', 'nachobread.eth'],
-  ['0x101ecf03d90452f5a6f54abafed3334a41434405', 'drunkdriver.evilempire.eth'],
-  ['0xe56169888ab88d11c6ad4247b8650e72566f8569', 'prototypezero.eth'],
 ]);
 
 export function robinhoodHolderLabel(holder: string) {
   const isContract = contracts.has(holder);
-  return { isContract, label: (isContract ? contracts : wallets).get(holder) ?? null };
+  return { isContract, label: (isContract ? contracts : walletRoles).get(holder) ?? null };
 }

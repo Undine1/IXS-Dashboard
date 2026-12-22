@@ -77,7 +77,7 @@ test('Robinhood names and contract markers follow addresses without affecting ra
   const migration = '0x358201f49bb186771d79299802fea636ea1b2a27';
   const unlabeledContract = '0x0e867974275cd31c25015c2753c9d75f9f355379';
   const delegated = '0x877bb16f265e7d2771a217da50f94cd5d2aca46e';
-  const namedWallet = '0x11f81bf5ad3f7e373adcacfc59940b1eb4e6f3da';
+  const namedWallet = '0xd28909f3fcf18d6e9e0feb934d2ecdb312570edc';
   const balances = {
     [a]: 6n * one, [delegated]: 5n * one, [namedWallet]: 4n * one,
     [unlabeledContract]: 3n * one, [ROBINHOOD.poolManager]: 2n * one, [migration]: one,
@@ -85,13 +85,25 @@ test('Robinhood names and contract markers follow addresses without affecting ra
   const result = robinhoodRankings(snapshot(balances));
   assert.equal(result.totalRowCount, 6);
   assert.deepEqual(result.rows.map(({ rank, totalIxs, isContract, label }) => [rank, totalIxs, isContract, label]), [
-    [1, '6.00', false, null], [2, '5.00', false, null], [3, '4.00', false, 'ixswaptop20.eth'],
+    [1, '6.00', false, null], [2, '5.00', false, null], [3, '4.00', false, 'Development Funds 1'],
     [4, '3.00', true, null], [5, '2.00', true, 'Uniswap V4'], [6, '1.00', true, 'IXS Migration'],
   ]);
   const moved = robinhoodRankings(snapshot({ ...balances, [migration]: 7n * one }));
   assert.equal(moved.rows[0].label, 'IXS Migration');
   assert.equal(moved.rows[0].isContract, true);
   assert.equal(moved.rows[1].label, null);
+});
+
+test('ordinary Robinhood holders remain unmarked alongside project wallets and contracts', () => {
+  const holder = '0x11f81bf5ad3f7e373adcacfc59940b1eb4e6f3da';
+  const admin = '0x6b27cf95414bd327395c87f302e85d6361799208';
+  const { rows } = robinhoodRankings(snapshot({
+    [holder]: 3n * one, [admin]: 2n * one, [ROBINHOOD.poolManager]: one,
+  }));
+  assert.equal(rows[0].label, null);
+  assert.equal(rows[0].isContract, false);
+  assert.equal(rows[1].label, 'Initial Migration Admin');
+  assert.equal(rows[2].isContract, true);
 });
 
 test('the total includes eligible holders beyond the published ranking', () => {
