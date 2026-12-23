@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { Pool, TokenBurnStats, TvlPrivateEntry, TvlPublicDeal, VaultTvlResponse } from '@/types';
 import { formatValue, formatAddress, formatUsd, formatNumber } from '@/lib/utils';
 import { PRIVATE_ENTRY as DEFAULT_PRIVATE_ENTRY, PUBLIC_DEALS as DEFAULT_PUBLIC_DEALS, TYPE_LABELS } from '@/lib/tvlConfig';
-import { getTotalSupply } from '@/lib/supply';
+import { supplyFigures } from '@/lib/supply';
 import { DASHBOARD_REFRESH_MS } from '@/lib/dashboardRefresh';
 import { ROBINHOOD } from '@/lib/robinhoodConfig';
 import { POOLS } from '@/lib/poolsConfig';
@@ -14,7 +14,7 @@ import LAYOUT from '@/lib/layoutConfig';
 // Removed circle chart dependency (recharts) per request — keep visual summaries
 
 interface BurnStatsProps {
-  stats: TokenBurnStats;
+  stats: TokenBurnStats | null;
   tokenSymbol?: string;
   pools?: Pool[];
   vault?: VaultTvlResponse | null;
@@ -228,9 +228,6 @@ export default function BurnStats({
   vault = null,
   warnings = [],
 }: BurnStatsProps) {
-  const ethTokenAddress = process.env.NEXT_PUBLIC_ETH_TOKEN_ADDRESS || '';
-  const polygonTokenAddress = process.env.NEXT_PUBLIC_POLYGON_TOKEN_ADDRESS || '';
-  const baseTokenAddress = process.env.NEXT_PUBLIC_BASE_TOKEN_ADDRESS || '';
 
   // Data Loading for TVL Config
   const [privateEntry, setPrivateEntry] = useState<TvlPrivateEntry>(DEFAULT_PRIVATE_ENTRY);
@@ -356,27 +353,9 @@ export default function BurnStats({
 
   // --- Calculations ---
   
-  // 1. Burn Stats
-  // Shared with /metrics via lib/supply so the dashboard and the public API
-  // can never disagree about the supply assumption.
-  const MAX_SUPPLY = getTotalSupply();
-  // stats.totalBurned is a wei string — compute numeric token amount from raw wei
-  const burnedTokens = (() => {
-    try {
-      if (!stats?.totalBurned) return null;
-      const raw = String(stats.totalBurned);
-      const bi = BigInt(raw);
-      const parsed = Number(bi) / 1e18;
-      return Number.isFinite(parsed) ? parsed : null;
-    } catch {
-      return null;
-    }
-  })();
-  // Ensure we don't go below zero
-  const newMaxSupply = burnedTokens === null ? null : Math.max(0, MAX_SUPPLY - burnedTokens);
-  
-  // Percent burned of Total Original Supply
-  const burnedPct = burnedTokens === null ? null : Math.min(100, Math.max(0, (burnedTokens / MAX_SUPPLY) * 100));
+  const figures = stats ? supplyFigures(stats) : null;
+  const supplyAfterBurns = figures?.circulating_supply ?? null;
+  const burnedPct = figures?.burnedPct ?? null;
 
   // 2. TVL Items
   const { privateValue: tvlPrivateVal, pools: tvlPools, vaults: tvlVaults, total: totalTvl } =
@@ -422,20 +401,12 @@ export default function BurnStats({
     }
   }
 
-  if (!stats || !Array.isArray(stats.burnAddresses) || stats.burnAddresses.length === 0) {
-    return (
-      <div className="p-6 bg-yellow-50 border border-yellow-200 rounded-lg text-yellow-700">
-        <p>No burn statistics available yet</p>
-      </div>
-    );
-  }
 
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
       <div className="rounded-xl border border-slate-700 bg-slate-800/70 px-5 py-4 text-sm text-slate-300">
         <a href={ROBINHOOD.migrationUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-cyan-400 hover:underline">IXS migration to Robinhood Chain</a>
         <p className="mt-1">Crypto liquidity migration: December 21, 2026.</p>
-        <p className="mt-1 text-xs text-slate-400">Supply and burns below cover legacy IXS. Liquidity includes both legacy pools and the new Robinhood Chain pool.</p>
       </div>
       {/* --- Top Metrics Grid --- */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
@@ -449,15 +420,15 @@ export default function BurnStats({
                 old measure-and-position layout effects. */}
             <p className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center text-sm font-semibold text-teal-400">
               <span aria-hidden />
-              <span>Legacy Supply After Burns</span>
+              <span>Supply After Burns</span>
               <svg className="ml-2 h-3.5 w-3.5 justify-self-start text-teal-400" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-7.071 7.071a1 1 0 01-1.414 0l-3.182-3.182a1 1 0 011.414-1.414L9 11.586l6.293-6.293a1 1 0 011.414 0z" clipRule="evenodd"/></svg>
             </p>
             <div className="flex-1 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center">
               <span aria-hidden />
-              <span className="text-3xl font-bold text-white whitespace-nowrap">
-                {newMaxSupply === null ? 'N/A' : formatNumber(newMaxSupply, 0)}
+              <span className="text-2xl md:text-xl lg:text-2xl xl:text-3xl font-bold text-white whitespace-nowrap">
+                {supplyAfterBurns === null ? 'N/A' : formatNumber(supplyAfterBurns, 0)}
               </span>
-              {newMaxSupply !== null && (
+              {supplyAfterBurns !== null && (
                 <span className="ml-1 justify-self-start text-sm text-gray-500 whitespace-nowrap">{tokenSymbol || 'IXS'}</span>
               )}
             </div>
@@ -537,11 +508,11 @@ export default function BurnStats({
               }`}
             >
               <CardRail gradientClass="from-pink-400 via-fuchsia-300 to-rose-300" roundedClass="rounded-t-2xl" />
-              <p className="text-sm font-semibold text-teal-400 text-center">Legacy Tokens Burned</p>
+              <p className="text-sm font-semibold text-teal-400 text-center">Tokens Burned</p>
               <div className="flex-1 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center">
                 <span aria-hidden />
-                <span className="text-3xl font-bold text-white whitespace-nowrap">
-                  {formatValue(stats.totalBurned, 0)}
+                <span className="text-3xl md:text-xl lg:text-3xl font-bold text-white whitespace-nowrap">
+                  {formatValue(stats?.totalBurned, 0)}
                 </span>
                 <span className="ml-1 justify-self-start">
                   {burnedPct === null ? (
@@ -562,36 +533,14 @@ export default function BurnStats({
               <div className="bg-transparent overflow-hidden flex flex-col z-0 mt-0">
                 <div className="p-4">
                   <div className={insetListClass}>
-                    <div>
-                      {(stats.burnAddresses || []).map((burn) => {
-                      let networkLabel = 'Unknown';
-                      let explorerUrl = '#';
-                      let tokenAddress = '';
-                      if (burn.network === 'ethereum') {
-                        networkLabel = 'Ethereum';
-                        tokenAddress = ethTokenAddress;
-                        explorerUrl = `https://etherscan.io/token/${tokenAddress}?a=${burn.address}`;
-                      } else if (burn.network === 'polygon') {
-                        networkLabel = 'Polygon';
-                        tokenAddress = polygonTokenAddress;
-                        explorerUrl = `https://polygonscan.com/token/${tokenAddress}?a=${burn.address}`;
-                      } else if (burn.network === 'base') {
-                        networkLabel = 'Base';
-                        tokenAddress = baseTokenAddress;
-                        explorerUrl = `https://basescan.org/token/${tokenAddress}?a=${burn.address}`;
-                      }
-                      return (
-                        <div key={`${burn.network}-${burn.address}`} className={insetRowClass}> 
-                          <div className={`flex items-center ${LAYOUT.itemGap}`}>
-                            <ChainIcon network={burn.network} alt={networkLabel} />
-                            <a href={explorerUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-cyan-400 hover:text-cyan-300 font-mono">
-                              {formatAddress(burn.address)}
-                            </a>
-                          </div>
-                          <div className="w-20 sm:w-28 text-right text-sm font-mono font-bold text-white">{formatValue(burn.balance)}</div>
-                        </div>
-                      );
-                    })}
+                    <div className={`${insetRowClass} flex-wrap`}>
+                      <div className={`flex items-center ${LAYOUT.itemGap}`}>
+                        <ChainIcon network="robinhood" alt="Robinhood Chain" />
+                        <a href={`${ROBINHOOD.explorer}/address/${ROBINHOOD.deadAddress}`} target="_blank" rel="noopener noreferrer" className="text-sm text-cyan-400 hover:text-cyan-300 font-mono">
+                          {formatAddress(ROBINHOOD.deadAddress)}
+                        </a>
+                      </div>
+                      <div className="text-right text-sm font-mono font-bold text-white">{formatValue(stats?.totalBurned)}</div>
                     </div>
                   </div>
                 </div>

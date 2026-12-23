@@ -56,11 +56,17 @@ test('live pool and burn reads batch per chain and retain individual fallback', 
   process.env.NEXT_PUBLIC_BASE_BURN_ADDRESSES = `0x${'4'.repeat(40)}`;
 
   const reserves = `0x${word(1_000_000)}${word(1_000_000_000_000_000_000n)}${word(0)}`;
-  const balance = `0x${word(42)}`;
   const requests: string[] = [];
   let phase: 'pools' | 'burns' | 'pool-fallback' | 'pool-subcall-fallback' | 'pool-migration' = 'pools';
 
   globalThis.fetch = (async (url: string | URL, options?: RequestInit) => {
+    if (String(url).includes('robinhood') && phase === 'burns') {
+      const data = JSON.parse(String(options?.body)).params[0].data;
+      requests.push('burns:robinhood:batch');
+      assert.equal(aggregateCallCount(data), 4);
+      assert.ok(data.includes('70a08231' + word(0xdead)));
+      return Response.json({ result: encodeAggregateResults(4, [4663, 18, 100, 42].map(word)) });
+    }
     if (String(url).includes('robinhood')) {
       const payload = JSON.parse(String(options?.body));
       return Response.json({ result: payload.method === 'eth_blockNumber' ? '0x123456' : robinhoodAggregateResponse() });
@@ -93,7 +99,7 @@ test('live pool and burn reads batch per chain and retain individual fallback', 
     const result = isBatch
       ? encodeAggregateResults(
           aggregateCallCount(data),
-          phase === 'burns' ? balance : phase === 'pool-migration' && network === 'polygon-mainnet'
+          phase === 'pool-migration' && network === 'polygon-mainnet'
             ? [`0x${word(0)}${word(0)}${word(0)}`, ...Array(3).fill(reserves)] : reserves,
           failedIndexes,
         )
@@ -134,18 +140,11 @@ test('live pool and burn reads batch per chain and retain individual fallback', 
     const burns = await computeBurnStats();
     assert.equal(burns.healthy, true);
     assert.deepEqual(burns.payload, {
-      ethereum: { balances: { [`0x${'2'.repeat(40)}`]: '42' } },
-      polygon: { balances: { [`0x${'3'.repeat(40)}`]: '42' } },
-      base: { balances: { [`0x${'4'.repeat(40)}`]: '42' } },
+      chainId: 4663, token: '0xdcd7face6a1d0bdd0665ea1b0842fc9ce797862b',
+      address: '0x000000000000000000000000000000000000dead',
+      totalSupplyRaw: '100', totalBurned: '42',
     });
-    assert.deepEqual(
-      requests.filter((entry) => entry.startsWith('burns:')),
-      [
-        'burns:eth-mainnet:batch',
-        'burns:polygon-mainnet:batch',
-        'burns:base-mainnet:batch',
-      ],
-    );
+    assert.deepEqual(requests.filter((entry) => entry.startsWith('burns:')), ['burns:robinhood:batch']);
 
     phase = 'pool-fallback';
     const fallbackPools = await computePoolsBody();

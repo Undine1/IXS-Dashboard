@@ -16,6 +16,9 @@
  */
 import fs from 'fs';
 import path from 'path';
+import { validatedRobinhoodBalances, type RobinhoodHolderSnapshot } from '../lib/robinhoodHolders';
+import { ROBINHOOD } from '../lib/robinhoodConfig';
+import { isBurnStats } from '../lib/supply';
 
 // Minimal .env.local loader (parity with the other updater scripts).
 function loadEnvLocal(): void {
@@ -65,7 +68,8 @@ export function mergeSnapshotSections(
 ): Snapshot {
   return {
     pools: fresh.pools.healthy ? { generatedAt, data: fresh.pools.data } : previous?.pools,
-    burnStats: fresh.burnStats.healthy ? { generatedAt, data: fresh.burnStats.data } : previous?.burnStats,
+    burnStats: fresh.burnStats.healthy && isBurnStats(fresh.burnStats.data) ? { generatedAt, data: fresh.burnStats.data }
+      : isBurnStats(previous?.burnStats?.data) ? previous?.burnStats : undefined,
     vaultTvl: fresh.vaultTvl.healthy ? { generatedAt, data: fresh.vaultTvl.data } : previous?.vaultTvl,
   };
 }
@@ -78,17 +82,40 @@ function readPreviousSnapshot(): Snapshot | null {
   }
 }
 
+// The holder updater runs immediately before this step. Only reuse a recent,
+// fully reconciled checkpoint, before the ranking excludes the dead address.
+export function recentBurnBalance(snapshot: RobinhoodHolderSnapshot, now = Date.now()) {
+  const age = now - Date.parse(snapshot.lastRefreshed);
+  if (!Number.isFinite(age) || age < 0 || age > 10 * 60_000) return null;
+  validatedRobinhoodBalances(snapshot);
+  return snapshot.balances[ROBINHOOD.deadAddress] ?? '0';
+}
+
+async function snapshotBurnStats() {
+  const { computeBurnStats, robinhoodBurnStats } = await import('../lib/burnStatsService');
+  try {
+    const file = path.join(__dirname, '..', 'data', 'robinhood_holders.json');
+    const snapshot: RobinhoodHolderSnapshot = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const balance = recentBurnBalance(snapshot);
+    if (balance !== null) {
+      return { payload: robinhoodBurnStats(snapshot.totalSupplyRaw, balance), healthy: true };
+    }
+  } catch {
+    console.warn('[onchain-snapshot] Invalid Robinhood checkpoint, reading burn balance directly');
+  }
+  return computeBurnStats();
+}
+
 async function main(): Promise<void> {
   // Dynamic imports so the env defaults above apply before the services read
   // their module-level configuration.
   const { computePoolsBody } = await import('../lib/poolsService');
-  const { computeBurnStats } = await import('../lib/burnStatsService');
   const { computeVaultTvl } = await import('../lib/vaultTvlService');
   const { prefetchSnapshotRpcReads } = await import('../lib/snapshotRpcBatch');
 
   const prefetchedReads = await prefetchSnapshotRpcReads();
   const poolsResult = await computePoolsBody({ prefetchedReads });
-  const burnResult = await computeBurnStats({ prefetchedReads });
+  const burnResult = await snapshotBurnStats();
   const vaultResult = await computeVaultTvl();
 
   const generatedAt = new Date().toISOString();

@@ -3,9 +3,9 @@ import fs from 'fs';
 import path from 'path';
 import { PRIVATE_ENTRY } from '@/lib/tvlConfig';
 import { getPoolsBody, type PoolsResponseBody } from '@/lib/poolsService';
-import { getBurnStatsBody, type BurnStatsApiResponse } from '@/lib/burnStatsService';
+import { getBurnStatsBody } from '@/lib/burnStatsService';
 import { getVaultTvl } from '@/lib/vaultTvlService';
-import { getTotalSupply } from '@/lib/supply';
+import { supplyFigures } from '@/lib/supply';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -16,8 +16,6 @@ export const revalidate = 0;
 // change. Composes the pools, vault, and burn-stats services with direct calls; all
 // serve from their in-memory caches between hourly refreshes, so a /metrics
 // hit costs no RPC fan-out on a warm instance.
-
-const DEFAULT_TOKEN_DECIMALS = 18;
 
 function corsHeaders(extra: Record<string, string> = {}): Record<string, string> {
   return {
@@ -31,38 +29,6 @@ function corsHeaders(extra: Record<string, string> = {}): Record<string, string>
 function parseFiniteNumber(value: unknown, fallback: number): number {
   const parsed = typeof value === 'number' ? value : Number(value);
   return Number.isFinite(parsed) ? parsed : fallback;
-}
-
-function parseTokenDecimals(): number {
-  const raw =
-    process.env.TOKEN_DECIMALS ??
-    process.env.NEXT_PUBLIC_TOKEN_DECIMALS;
-  const decimals = parseFiniteNumber(raw, DEFAULT_TOKEN_DECIMALS);
-  return Math.max(0, Math.floor(decimals));
-}
-
-function toBigIntSafe(value: string | null | undefined): bigint {
-  if (!value) return BigInt(0);
-  if (!/^\d+$/.test(value)) return BigInt(0);
-  return BigInt(value);
-}
-
-function computeTotalTokensBurned(stats: BurnStatsApiResponse, decimals: number): number {
-  const networks: Array<keyof BurnStatsApiResponse> = ['ethereum', 'polygon', 'base'];
-  let totalRaw = BigInt(0);
-
-  for (const network of networks) {
-    const balances = stats?.[network]?.balances;
-    if (!balances || typeof balances !== 'object') continue;
-    for (const balance of Object.values(balances)) {
-      totalRaw += toBigIntSafe(balance);
-    }
-  }
-
-  if (decimals <= 0) return Number(totalRaw);
-  const divisor = BigInt(10) ** BigInt(decimals);
-  const wholeTokens = totalRaw / divisor;
-  return Number(wholeTokens);
 }
 
 function computeTvlUsd(pools: PoolsResponseBody): number {
@@ -105,11 +71,14 @@ export async function GET() {
 
     const vaultTvl = Math.max(0, parseFiniteNumber(vaultResult.payload.totalValueUsd, 0));
     const tvl_usd = Number((computeTvlUsd(poolsResult.body) + readPrivateTvlValue() + vaultTvl).toFixed(2));
-    const total_tokens_burned = computeTotalTokensBurned(burnResult.payload, parseTokenDecimals());
-    const total_supply = getTotalSupply();
-    const circulating_supply = Math.max(0, total_supply - total_tokens_burned);
+    if (!burnResult.payload) {
+      return NextResponse.json({ error: 503 }, {
+        status: 503, headers: corsHeaders({ 'Cache-Control': 'no-store' }),
+      });
+    }
+    const { total_tokens_burned, total_supply, circulating_supply } = supplyFigures(burnResult.payload);
 
-    // Degraded inputs (any pool/vault unvalued or burn balance missing) get a short
+    // Degraded inputs (any pool/vault unvalued) get a short
     // CDN TTL so the published figures recover quickly after an RPC hiccup.
     const healthy = poolsResult.healthy && burnResult.healthy && vaultResult.healthy;
 

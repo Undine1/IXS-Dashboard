@@ -17,13 +17,13 @@ export interface RobinhoodHolderSnapshot {
 
 const excluded = new Set([
   '0x0000000000000000000000000000000000000000',
-  '0x000000000000000000000000000000000000dead',
+  ROBINHOOD.deadAddress,
   ROBINHOOD.token,
 ]);
 
 // Check the complete set before filtering or publishing. A missing positive
 // holder, even below #500, would otherwise silently affect ranks and the count.
-export function robinhoodRankings(snapshot: RobinhoodHolderSnapshot) {
+export function validatedRobinhoodBalances(snapshot: RobinhoodHolderSnapshot) {
   if (snapshot?.chainId !== ROBINHOOD.chainId || snapshot.token !== ROBINHOOD.token ||
       !Number.isSafeInteger(snapshot.blockNumber) || snapshot.blockNumber < 1 ||
       !Number.isSafeInteger(snapshot.finalizedBlock) || snapshot.finalizedBlock < 1 ||
@@ -41,6 +41,11 @@ export function robinhoodRankings(snapshot: RobinhoodHolderSnapshot) {
   if (entries.reduce((sum, { amount }) => sum + amount, BigInt(0)) !== BigInt(snapshot.totalSupplyRaw)) {
     throw new Error('Robinhood IXS balances do not reconcile to total supply');
   }
+  return entries;
+}
+
+export function robinhoodRankings(snapshot: RobinhoodHolderSnapshot) {
+  const entries = validatedRobinhoodBalances(snapshot);
   const ranked = entries.filter(({ holder }) => !excluded.has(holder));
   ranked.sort((a, b) => a.amount === b.amount
     ? a.holder.localeCompare(b.holder) : a.amount > b.amount ? -1 : 1);

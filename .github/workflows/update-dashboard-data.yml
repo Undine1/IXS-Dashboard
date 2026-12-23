@@ -208,9 +208,6 @@ jobs:
           NEXT_PUBLIC_ETH_TOKEN_ADDRESS: ${{ vars.NEXT_PUBLIC_ETH_TOKEN_ADDRESS }}
           NEXT_PUBLIC_POLYGON_TOKEN_ADDRESS: ${{ vars.NEXT_PUBLIC_POLYGON_TOKEN_ADDRESS }}
           NEXT_PUBLIC_BASE_TOKEN_ADDRESS: ${{ vars.NEXT_PUBLIC_BASE_TOKEN_ADDRESS }}
-          NEXT_PUBLIC_ETH_BURN_ADDRESSES: ${{ vars.NEXT_PUBLIC_ETH_BURN_ADDRESSES }}
-          NEXT_PUBLIC_POLYGON_BURN_ADDRESSES: ${{ vars.NEXT_PUBLIC_POLYGON_BURN_ADDRESSES }}
-          NEXT_PUBLIC_BASE_BURN_ADDRESSES: ${{ vars.NEXT_PUBLIC_BASE_BURN_ADDRESSES }}
         run: npm run update:onchain-snapshot
 
       # Commits whatever the updaters managed to produce, even when one of

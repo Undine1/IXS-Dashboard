@@ -1,14 +1,9 @@
-export interface BurnAddress {
-  address: string;
-  balance: string | null;
-  label: string;
-  network: 'ethereum' | 'polygon' | 'base';
-}
-
 export interface TokenBurnStats {
-  totalBurned: string | null;
-  burnAddresses: BurnAddress[];
-  lastUpdated: number;
+  chainId: number;
+  token: string;
+  address: string;
+  totalBurned: string;
+  totalSupplyRaw: string;
 }
 
 export type ChainNetwork = 'ethereum' | 'polygon' | 'base';

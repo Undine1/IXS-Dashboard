@@ -1,6 +1,6 @@
 # IXS / Blockchain Dashboard
 
-A production-ready analytics dashboard that tracks IXS token burns, Total Value Locked (TVL), and holder rankings across Ethereum, Polygon, and Base. It uses lightweight on-chain reads plus a small set of updater scripts that persist artifacts into `public/data`.
+A production-ready analytics dashboard that tracks Robinhood Chain IXS token burns, Total Value Locked (TVL), and holder rankings across Ethereum, Polygon, and Base. It uses lightweight on-chain reads plus a small set of updater scripts that persist artifacts into `public/data`.
 
 **Status:** Working prototype with multi-chain support, Alchemy-first incremental updaters, and CI automation to persist computed artifacts.
 
@@ -61,7 +61,6 @@ Create a `.env.local` in the project root.
 - `RPC_REQUEST_TIMEOUT_MS` / `RPC_PROVIDER_COOLDOWN_MS` - updater request/body deadline (default 15 seconds) and temporary preference for healthy alternatives after exhausted transient failures (default 30 seconds)
 - `RPC_RUN_BUDGET_MS` - cooperative scan deadline; CI supplies separate pool and holder budgets with time reserved for persistence
 - `RPC_MIN_INTERVAL_MS` - optional legacy fixed pacing override for every pool/holder RPC provider; `0` disables pacing unless an explicit Alchemy allocation is set
-- `NEXT_PUBLIC_TOTAL_SUPPLY` (or `TOTAL_SUPPLY`) - optional override of the 180M IXS max supply; read by both the dashboard and `/metrics` via `lib/supply.ts` so they cannot drift
 - `ROBINHOOD_RPC_URL` - optional dedicated Robinhood Chain mainnet RPC. Otherwise the existing Alchemy key is used, with a bounded official public-RPC fallback.
 
 The pool-volume, holder-ranking, and on-chain snapshot updaters auto-load `.env.local` when environment variables are not already exported.
@@ -73,7 +72,7 @@ The pool-volume, holder-ranking, and on-chain snapshot updaters auto-load `.env.
 - Ethereum shows one **IXS/ETH** row combining the v2 IXS/WETH pair (`0xc09bf2b1bc8725903c509e8caeef9190857215a8`) and v4 IXS/native-ETH pool (`0xd54a5e98dc3d0a90a058d4e46b2db9e7d92dbf50598833035e1f27eac4f23a4f`). Both are read in one batch at the same block. V2 uses its own reserve-ratio valuation; v4 uses its own sqrt price. The API's `underlyingPools` is a breakdown of the combined `value`, not additional TVL. Failure of either component makes the combined value unavailable rather than publishing a partial sum.
 - IXS-ETH on Robinhood Chain and the Ethereum aggregate are **TVL only**. Platform Volume retains the existing cumulative Base/Polygon series and lists only indexed pools. There is no rolling-volume fetch, display, or accumulation for IXS-ETH.
 - December 21, 2026 concerns the **crypto** liquidity migration only. Legacy pools remain tracked at actual balances, including any residual third-party liquidity; historical volume is retained. IXAPE, TAU, MSTO and CKGP remain on Polygon. If the Polygon crypto pool can no longer supply an IXS price, RWA valuation uses the new IXS price multiplied by the documented 10:1 conversion and labels that price basis.
-- Supply, burns and the existing supply/burn fields in `/metrics` remain in **legacy IXS units**. The Combined Top 500 still covers Ethereum, Polygon and Base. The Robinhood Chain tab ranks native IXS separately, with its own address count and snapshot time. No cross-tab aggregation or migration conversion is applied. See [holder refresh details](docs/holder_rankings_automation.md#robinhood-chain).
+- Supply and burns on the dashboard and in `/metrics` use **native Robinhood IXS**. Supply after burns is `totalSupply()` minus the IXS balance of `0x000000000000000000000000000000000000dead`. The Combined Top 500 still covers Ethereum, Polygon and Base. The Robinhood Chain tab ranks native IXS separately, with its own address count and snapshot time. No cross-tab aggregation or migration conversion is applied. See [holder refresh details](docs/holder_rankings_automation.md#robinhood-chain).
 - Sources: [IXS migration](https://robinhood.ixs.finance/), [Robinhood network](https://docs.robinhood.com/chain/add-network-to-wallet/), [Uniswap deployments](https://developers.uniswap.org/docs/protocols/v4/deployments), [ReservesLens accounting](https://github.com/Uniswap/v4-periphery/blob/main/src/interfaces/IReservesLens.sol), Chainlink feed metadata for [Robinhood Chain](https://reference-data-directory.vercel.app/feeds-robinhood-mainnet.json) and [Ethereum](https://reference-data-directory.vercel.app/feeds-mainnet.json). The unmodified chain icon comes from the [official Robinhood Chain brand assets](https://docs.robinhood.com/chain/brand-guidelines/).
 
 ## Running locally
@@ -101,7 +100,7 @@ The updaters write to `public/data/`. The holder updater also writes `data/holde
 
 ## APIs
 - `GET /api/pools` - returns pools with computed USD values, served from the hourly `public/data/onchain_snapshot.json`; falls back to live RPC reads when the snapshot is missing or older than 6 hours, or with `?fresh=1`/`?debug=1`
-- `GET /api/burnStats` - returns aggregated burn totals and per-address balances, same snapshot-first/live-fallback behavior as `/api/pools`
+- `GET /api/burnStats` - returns `chainId`, `token`, `address`, `totalBurned` and `totalSupplyRaw`. Both amounts are integer strings in base units (18 decimals). The updater reuses the reconciled Robinhood holder checkpoint when it is at most ten minutes old.
 - `GET /api/vaultTvl` - returns Permissionless and Permissioned IX High Yield Bond vault values from Avalanche, plus their sum; BNB routing vaults are excluded
 - `GET /api/holderRankings` - returns the latest file-backed holder snapshot from `public/data/holder_rankings.json`
 - `GET /api/syncStatus` - returns the newest timestamp embedded in the deployment-baked holder, pool-volume, or on-chain snapshots
@@ -122,7 +121,7 @@ The updaters write to `public/data/`. The holder updater also writes `data/holde
 - Holder-state access failures stop the holder scan instead of triggering a rebuild. A confirmed missing ref requires the manual `bootstrap_holder_state` workflow input on `main`; state writes use a lease against the exact restored revision. Pool and on-chain snapshots can still progress independently.
 - Because of the snapshot, Vercel makes no RPC calls in steady state — its RPC keys are only used by the live fallback paths.
 - The deployment-baked holder-ranking, pool-volume, and sync-status API responses are prerendered and retained by Vercel's CDN for the lifetime of that immutable deployment; publishing refreshed data creates a new deployment/cache namespace. Sync status therefore reflects the served artifacts without a runtime GitHub request or rate-limit dependency.
-- Authorized live pool/burn fallbacks batch reads into one Multicall3 request per involved chain; any failed batch or subcall falls back to the existing individual provider path.
+- Live burn reads check the Robinhood chain, decimals, supply and dead balance in one Multicall3 request. Live pool reads retain per-chain batching and individual fallback.
 - The config-triggered pool metadata verifier uses two dependent Multicall3 phases per involved chain (pair token addresses, then those actual tokens' decimals), reducing its healthy path from 24 to 4 physical RPC calls while retaining individual fallback for failed or malformed results.
 - The two updater steps are independent: a pool-updater failure does not block the holder rankings step (and vice versa), and the commit step pushes whatever valid progress was produced so the next run resumes from checkpoints. The job still reports failure when any step failed.
 - Pool/holder RPC attempt counts, per-provider/method breakdowns, pacing waits, and conservative Alchemy CU estimates are uploaded in `data/rpc_usage.json`; the keepalive, on-chain snapshot, and Vercel live fallback are explicitly outside that artifact's scope.

@@ -24,11 +24,9 @@ export default function Dashboard() {
   // refreshes keep the rendered dashboard visible.
   const initialLoadRef = useRef(true);
 
-  const hasBurnData = Boolean(burnStats && burnStats.burnAddresses.length > 0);
-
   const burnEngineStatus = loading
     ? 'Syncing'
-    : hasBurnData && burnStats?.totalBurned !== null
+    : burnStats
       ? 'Online'
       : 'Degraded';
 
@@ -120,9 +118,7 @@ export default function Dashboard() {
           vaultPromise,
         ]);
 
-        if (burnsResult) {
-          setBurnStats(burnsResult);
-        }
+        setBurnStats(burnsResult);
 
         if (poolsResult?.pools) {
           setPools(poolsResult.pools);
@@ -218,7 +214,7 @@ export default function Dashboard() {
               </div>
             </div>
           </div>
-        ) : burnStats && burnStats.burnAddresses.length > 0 ? (
+        ) : (
           <BurnStats
             stats={burnStats}
             tokenSymbol={process.env.NEXT_PUBLIC_TOKEN_SYMBOL}
@@ -226,10 +222,6 @@ export default function Dashboard() {
             vault={vaultTvl}
             warnings={warnings}
           />
-        ) : (
-          <div className="p-8 bg-yellow-900 border border-yellow-700 rounded-lg">
-            <p className="text-yellow-200">No burn statistics available</p>
-          </div>
         )}
       </div>
     </main>

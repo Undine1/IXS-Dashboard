@@ -1,16 +1,28 @@
-// Single source of truth for the IXS max/total supply, shared by the
-// dashboard UI and the public /metrics route so the two can never drift.
-// Override via TOTAL_SUPPLY (server) or NEXT_PUBLIC_TOTAL_SUPPLY (server +
-// client bundle); the legacy MAX_SUPPLY names are honored for compatibility.
+import type { TokenBurnStats } from '../types';
+import { ROBINHOOD } from './robinhoodConfig';
 
-export const DEFAULT_TOTAL_SUPPLY = 180_000_000;
+// Both raw amounts must come from the same Robinhood IXS balance read.
+export function isBurnStats(value: unknown): value is TokenBurnStats {
+  const stats = value as Partial<TokenBurnStats> | null;
+  return stats?.chainId === ROBINHOOD.chainId && stats.token === ROBINHOOD.token &&
+    stats.address === ROBINHOOD.deadAddress &&
+    typeof stats.totalSupplyRaw === 'string' && /^[1-9]\d{0,77}$/.test(stats.totalSupplyRaw) &&
+    typeof stats.totalBurned === 'string' && /^(0|[1-9]\d{0,77})$/.test(stats.totalBurned) &&
+    BigInt(stats.totalBurned) <= BigInt(stats.totalSupplyRaw);
+}
 
-export function getTotalSupply(): number {
-  const fromEnv =
-    process.env.TOTAL_SUPPLY ??
-    process.env.NEXT_PUBLIC_TOTAL_SUPPLY ??
-    process.env.MAX_SUPPLY ??
-    process.env.NEXT_PUBLIC_MAX_SUPPLY;
-  const parsed = typeof fromEnv === 'number' ? fromEnv : Number(fromEnv);
-  return Number.isFinite(parsed) && parsed > 0 ? parsed : DEFAULT_TOTAL_SUPPLY;
+// Scale before converting to Number to avoid rounding large raw balances twice.
+function tokens(raw: bigint) {
+  return Number(`${raw}e-18`);
+}
+
+export function supplyFigures(stats: TokenBurnStats) {
+  const supply = BigInt(stats.totalSupplyRaw);
+  const burned = BigInt(stats.totalBurned);
+  return {
+    total_supply: tokens(supply),
+    total_tokens_burned: tokens(burned),
+    circulating_supply: tokens(supply - burned),
+    burnedPct: Number(burned) / Number(supply) * 100,
+  };
 }

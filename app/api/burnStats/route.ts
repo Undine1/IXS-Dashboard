@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server';
 import { isLiveRpcRequestAuthorized } from '@/lib/liveRpcAccess';
-import { hasAnyRpcConfigured } from '@/lib/rpc';
 import { getBurnStatsBody } from '@/lib/burnStatsService';
 
 export const runtime = 'nodejs';
@@ -19,14 +18,6 @@ export async function GET(req: Request) {
       );
     }
 
-    if (forceFresh && !hasAnyRpcConfigured()) {
-      console.error('[burnStats API] RPC API keys are not configured');
-      return NextResponse.json(
-        { error: 'Service misconfiguration' },
-        { status: 500, headers: { 'Cache-Control': 'no-store' } },
-      );
-    }
-
     const { payload, healthy } = await getBurnStatsBody({ forceFresh });
 
     // fresh responses must not stick in the CDN — otherwise the second
@@ -40,7 +31,7 @@ export async function GET(req: Request) {
         : 'public, s-maxage=60';
 
     return NextResponse.json(payload, {
-      status: 200,
+      status: healthy ? 200 : 503,
       headers: { 'Cache-Control': cacheControl },
     });
   } catch (error) {
