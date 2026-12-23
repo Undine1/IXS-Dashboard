@@ -5,7 +5,7 @@
       "rank": 1,
       "holder": "0x85001cc4867c5e1c22da4b79bb8852b9e2a06da0",
       "chainsHolding": 1,
-      "totalIxs": "124,760,488.81",
+      "totalIxs": "124,786,259.98",
       "label": "Migration Contract"
     },
     {
@@ -33,7 +33,7 @@
       "rank": 5,
       "holder": "0xc09bf2b1bc8725903c509e8caeef9190857215a8",
       "chainsHolding": 1,
-      "totalIxs": "3,348,470.88",
+      "totalIxs": "3,315,366.96",
       "label": "Uniswap V2"
     },
     {
@@ -68,7 +68,7 @@
       "rank": 10,
       "holder": "0x0bcaebeeee604443feb6d5314a726626a858ebd3",
       "chainsHolding": 1,
-      "totalIxs": "776,753.47",
+      "totalIxs": "781,165.21",
       "label": "Contract"
     },
     {
@@ -89,7 +89,7 @@
       "rank": 13,
       "holder": "0xd22a820dc52f1cacea7a5c86da16757f434f43c6",
       "chainsHolding": 1,
-      "totalIxs": "602,361.11",
+      "totalIxs": "607,931.00",
       "label": "IXS/USDC Base"
     },
     {
@@ -563,38 +563,38 @@
     },
     {
       "rank": 81,
+      "holder": "0x3ee18b2214aff97000d974cf647e7c347e8fa585",
+      "chainsHolding": 1,
+      "totalIxs": "111,095.74",
+      "label": "Wormhole Bridge"
+    },
+    {
+      "rank": 82,
       "holder": "0xea3abcfe63c7ac67791c2cb252e853930b3de2a2",
       "chainsHolding": 1,
       "totalIxs": "110,000.56",
       "label": null
     },
     {
-      "rank": 82,
+      "rank": 83,
       "holder": "0xe487bf9a17c679d1831eaa5ebbdf6c8ef3913d6f",
       "chainsHolding": 1,
       "totalIxs": "108,598.59",
       "label": null
     },
     {
-      "rank": 83,
+      "rank": 84,
       "holder": "0xecf310a3d1041d339460fb6406e4d543c99ec3d6",
       "chainsHolding": 1,
       "totalIxs": "107,734.69",
       "label": null
     },
     {
-      "rank": 84,
+      "rank": 85,
       "holder": "0x626bfdde71943b017cd976d8a805aca4db1589c9",
       "chainsHolding": 1,
       "totalIxs": "105,392.07",
       "label": null
-    },
-    {
-      "rank": 85,
-      "holder": "0x3ee18b2214aff97000d974cf647e7c347e8fa585",
-      "chainsHolding": 1,
-      "totalIxs": "103,763.04",
-      "label": "Wormhole Bridge"
     },
     {
       "rank": 86,
@@ -4203,6 +4203,6 @@
     }
   ],
   "totalRowCount": 11321,
-  "lastRefreshed": "2026-12-23T07:28:12.425Z",
+  "lastRefreshed": "2026-12-23T08:48:11.737Z",
   "source": "rpc-snapshot"
 }
