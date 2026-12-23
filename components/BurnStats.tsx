@@ -540,7 +540,7 @@ export default function BurnStats({
                           {formatAddress(ROBINHOOD.deadAddress)}
                         </a>
                       </div>
-                      <div className="text-right text-sm font-mono font-bold text-white">{formatValue(stats?.totalBurned)}</div>
+                      <div className="text-right text-sm font-mono font-bold text-white">{formatValue(stats?.totalBurned, 0)}</div>
                     </div>
                   </div>
                 </div>
