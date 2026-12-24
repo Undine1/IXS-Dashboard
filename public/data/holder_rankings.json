@@ -68,7 +68,7 @@
       "rank": 10,
       "holder": "0x0bcaebeeee604443feb6d5314a726626a858ebd3",
       "chainsHolding": 1,
-      "totalIxs": "786,890.93",
+      "totalIxs": "787,165.09",
       "label": "Contract"
     },
     {
@@ -89,7 +89,7 @@
       "rank": 13,
       "holder": "0xd22a820dc52f1cacea7a5c86da16757f434f43c6",
       "chainsHolding": 1,
-      "totalIxs": "628,888.12",
+      "totalIxs": "628,613.96",
       "label": "IXS/USDC Base"
     },
     {
@@ -346,10 +346,10 @@
     },
     {
       "rank": 50,
-      "holder": "0x2982bb64bcd07ac3315c32cb2bb7e5e8a2de7d67",
-      "chainsHolding": 2,
-      "totalIxs": "171,517.56",
-      "label": "Bitmart 16"
+      "holder": "0x1970c91c760208f7da849e0b119ec4e2db529c19",
+      "chainsHolding": 1,
+      "totalIxs": "171,514.00",
+      "label": null
     },
     {
       "rank": 51,
@@ -4202,7 +4202,7 @@
       "label": null
     }
   ],
-  "totalRowCount": 11320,
-  "lastRefreshed": "2026-12-24T09:48:01.687Z",
+  "totalRowCount": 11321,
+  "lastRefreshed": "2026-12-24T11:08:03.683Z",
   "source": "rpc-snapshot"
 }
