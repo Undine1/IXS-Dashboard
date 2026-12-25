@@ -1,6 +1,6 @@
 {
   "pools": {
-    "generatedAt": "2026-12-25T04:08:14.955Z",
+    "generatedAt": "2026-12-25T05:28:08.646Z",
     "data": {
       "pools": [
         {
@@ -15,7 +15,7 @@
           "valuation": "liquidity-principal",
           "value": 290529.39737351885,
           "tokenPriceUsd": 0.001580572070465824,
-          "observedAt": "2026-12-25T04:08:13.000Z"
+          "observedAt": "2026-12-25T05:28:07.000Z"
         },
         {
           "type": "Crypto",
@@ -26,18 +26,18 @@
           "poolManager": "0x000000000004444c5dc75cb358380d2e3de08a90",
           "protocol": "uniswap-v2+v4",
           "explorerUrl": "https://dexscreener.com/ethereum/0x73d7c860998ca3c01ce8c808f5577d94d545d1b4",
-          "value": 104908.42683628925,
-          "observedAt": "2026-12-25T04:08:11.000Z",
+          "value": 105326.06018825957,
+          "observedAt": "2026-12-25T05:27:59.000Z",
           "underlyingPools": [
             {
               "address": "0xc09bf2b1bc8725903c509e8caeef9190857215a8",
               "protocol": "uniswap-v2",
-              "value": 104908.42573368885
+              "value": 105326.05908102065
             },
             {
               "address": "0xd54a5e98dc3d0a90a058d4e46b2db9e7d92dbf50598833035e1f27eac4f23a4f",
               "protocol": "uniswap-v4",
-              "value": 0.0011026003908987025
+              "value": 0.0011072389132953757
             }
           ]
         },
@@ -54,7 +54,7 @@
             "decimals0": 6,
             "decimals1": 18
           },
-          "value": 18779.798706
+          "value": 18828.694888
         },
         {
           "type": "RWA",
@@ -100,7 +100,7 @@
     }
   },
   "burnStats": {
-    "generatedAt": "2026-12-25T04:08:14.955Z",
+    "generatedAt": "2026-12-25T05:28:08.646Z",
     "data": {
       "chainId": 4663,
       "token": "0xdcd7face6a1d0bdd0665ea1b0842fc9ce797862b",
@@ -110,7 +110,7 @@
     }
   },
   "vaultTvl": {
-    "generatedAt": "2026-12-25T04:08:14.955Z",
+    "generatedAt": "2026-12-25T05:28:08.646Z",
     "data": {
       "vaults": [
         {
