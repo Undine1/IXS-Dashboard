@@ -1,6 +1,6 @@
 {
   "pools": {
-    "generatedAt": "2026-12-25T09:38:17.894Z",
+    "generatedAt": "2026-12-25T10:58:07.489Z",
     "data": {
       "pools": [
         {
@@ -13,9 +13,9 @@
           "protocol": "uniswap-v4",
           "explorerUrl": "https://dexscreener.com/robinhood/0x252827c9712732983d1d720e87ff5f2d875fae840ff128c0331cce0baa6a4bf8",
           "valuation": "liquidity-principal",
-          "value": 288449.143913462,
-          "tokenPriceUsd": 0.0015461315504862788,
-          "observedAt": "2026-12-25T09:38:16.000Z"
+          "value": 293116.23485401616,
+          "tokenPriceUsd": 0.0015712765174126435,
+          "observedAt": "2026-12-25T10:58:06.000Z"
         },
         {
           "type": "Crypto",
@@ -26,18 +26,18 @@
           "poolManager": "0x000000000004444c5dc75cb358380d2e3de08a90",
           "protocol": "uniswap-v2+v4",
           "explorerUrl": "https://dexscreener.com/ethereum/0x73d7c860998ca3c01ce8c808f5577d94d545d1b4",
-          "value": 106636.8559745307,
-          "observedAt": "2026-12-25T09:38:11.000Z",
+          "value": 108256.33082875828,
+          "observedAt": "2026-12-25T10:57:59.000Z",
           "underlyingPools": [
             {
               "address": "0xc09bf2b1bc8725903c509e8caeef9190857215a8",
               "protocol": "uniswap-v2",
-              "value": 106636.85485351206
+              "value": 108256.32968990208
             },
             {
               "address": "0xd54a5e98dc3d0a90a058d4e46b2db9e7d92dbf50598833035e1f27eac4f23a4f",
               "protocol": "uniswap-v4",
-              "value": 0.0011210186378891643
+              "value": 0.0011388561954921667
             }
           ]
         },
@@ -54,7 +54,7 @@
             "decimals0": 6,
             "decimals1": 18
           },
-          "value": 19044.801424
+          "value": 18886.047428
         },
         {
           "type": "RWA",
@@ -100,7 +100,7 @@
     }
   },
   "burnStats": {
-    "generatedAt": "2026-12-25T09:38:17.894Z",
+    "generatedAt": "2026-12-25T10:58:07.489Z",
     "data": {
       "chainId": 4663,
       "token": "0xdcd7face6a1d0bdd0665ea1b0842fc9ce797862b",
@@ -110,7 +110,7 @@
     }
   },
   "vaultTvl": {
-    "generatedAt": "2026-12-25T09:38:17.894Z",
+    "generatedAt": "2026-12-25T10:58:07.489Z",
     "data": {
       "vaults": [
         {
