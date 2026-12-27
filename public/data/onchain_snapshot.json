@@ -1,6 +1,6 @@
 {
   "pools": {
-    "generatedAt": "2026-12-27T08:38:12.587Z",
+    "generatedAt": "2026-12-27T09:58:10.135Z",
     "data": {
       "pools": [
         {
@@ -13,9 +13,9 @@
           "protocol": "uniswap-v4",
           "explorerUrl": "https://dexscreener.com/robinhood/0x252827c9712732983d1d720e87ff5f2d875fae840ff128c0331cce0baa6a4bf8",
           "valuation": "liquidity-principal",
-          "value": 286032.7297584539,
-          "tokenPriceUsd": 0.0015240145097356386,
-          "observedAt": "2026-12-27T08:38:11.000Z"
+          "value": 286122.34909863415,
+          "tokenPriceUsd": 0.0015248066549905025,
+          "observedAt": "2026-12-27T09:58:08.000Z"
         },
         {
           "type": "Crypto",
@@ -26,18 +26,18 @@
           "poolManager": "0x000000000004444c5dc75cb358380d2e3de08a90",
           "protocol": "uniswap-v2+v4",
           "explorerUrl": "https://dexscreener.com/ethereum/0x73d7c860998ca3c01ce8c808f5577d94d545d1b4",
-          "value": 104793.4372173641,
-          "observedAt": "2026-12-27T08:37:59.000Z",
+          "value": 104476.61339429996,
+          "observedAt": "2026-12-27T09:57:59.000Z",
           "underlyingPools": [
             {
               "address": "0xc09bf2b1bc8725903c509e8caeef9190857215a8",
               "protocol": "uniswap-v2",
-              "value": 104793.43609233013
+              "value": 104476.6122726673
             },
             {
               "address": "0xd54a5e98dc3d0a90a058d4e46b2db9e7d92dbf50598833035e1f27eac4f23a4f",
               "protocol": "uniswap-v4",
-              "value": 0.0011250339806455885
+              "value": 0.0011216326458264442
             }
           ]
         },
@@ -100,7 +100,7 @@
     }
   },
   "burnStats": {
-    "generatedAt": "2026-12-27T08:38:12.587Z",
+    "generatedAt": "2026-12-27T09:58:10.135Z",
     "data": {
       "chainId": 4663,
       "token": "0xdcd7face6a1d0bdd0665ea1b0842fc9ce797862b",
@@ -110,7 +110,7 @@
     }
   },
   "vaultTvl": {
-    "generatedAt": "2026-12-27T08:38:12.587Z",
+    "generatedAt": "2026-12-27T09:58:10.135Z",
     "data": {
       "vaults": [
         {
