@@ -61,14 +61,14 @@
       "rank": 9,
       "holder": "0x132aa33f5285aed5ac9752d0034acd479ceaab48",
       "chainsHolding": 1,
-      "totalIxs": "1,234,999.36",
+      "totalIxs": "1,234,963.26",
       "label": null
     },
     {
       "rank": 10,
       "holder": "0x0bcaebeeee604443feb6d5314a726626a858ebd3",
       "chainsHolding": 1,
-      "totalIxs": "789,482.04",
+      "totalIxs": "787,558.03",
       "label": "Contract"
     },
     {
@@ -89,7 +89,7 @@
       "rank": 13,
       "holder": "0xd22a820dc52f1cacea7a5c86da16757f434f43c6",
       "chainsHolding": 1,
-      "totalIxs": "624,578.05",
+      "totalIxs": "625,561.09",
       "label": "IXS/USDC Base"
     },
     {
@@ -4202,7 +4202,7 @@
       "label": null
     }
   ],
-  "totalRowCount": 11306,
-  "lastRefreshed": "2026-12-27T21:57:58.335Z",
+  "totalRowCount": 11307,
+  "lastRefreshed": "2026-12-27T23:18:00.775Z",
   "source": "rpc-snapshot"
 }
