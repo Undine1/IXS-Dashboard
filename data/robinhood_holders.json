@@ -1,10 +1,10 @@
 {
   "chainId": 4663,
   "token": "0xdcd7face6a1d0bdd0665ea1b0842fc9ce797862b",
-  "blockNumber": 149996444,
-  "blockHash": "0x9da697d1154db0a449e45bcf11a09d4e298de44895aadae8c05fa0c61e43dba4",
-  "finalizedBlock": 149986283,
-  "lastRefreshed": "2026-12-30T19:28:05.000Z",
+  "blockNumber": 150038110,
+  "blockHash": "0x4df5c3d7bafdb3418bd743c6d495dd8ac1a2168b001dd29fb060bd44bc50b9d8",
+  "finalizedBlock": 150029691,
+  "lastRefreshed": "2026-12-30T20:48:04.000Z",
   "totalSupplyRaw": "2500000000000000000000000000",
   "balances": {
     "0x000000000000000000000000000000000000dead": "9994608537598970651699900",
@@ -1200,7 +1200,5 @@
     "0xffaf649b31bb39a74cf024185f4ce7cee87ddbe9": "744725364974953507910960",
     "0xffc836b33d4dc6a9f06f57ee4c6b7264532b18a9": "58141579043153935399100"
   },
-  "pendingAddresses": [
-    "0x50cfe7c1938db66a1a6d2e86d36f39fbef3d5c4a"
-  ]
+  "pendingAddresses": []
 }
