@@ -2,24 +2,24 @@
   "pools": {
     "0xd093a031df30f186976a1e2936b16d95ca7919d6": {
       "total_usd": 3832931.099258,
-      "lastUpdated": "2026-12-30T12:47:53.163Z",
+      "lastUpdated": "2026-12-30T14:07:53.901Z",
       "chain": "polygon",
       "usdc": "0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174"
     },
     "0xd22a820dc52f1cacea7a5c86da16757f434f43c6": {
       "total_usd": 3408926.683462,
-      "lastUpdated": "2026-12-30T12:47:54.483Z",
+      "lastUpdated": "2026-12-30T14:07:55.073Z",
       "chain": "base",
       "usdc": "0x833589fCd6eDb6E08f4c7C32D4f71b54bdA02913"
     }
   },
   "checkpoints": {
     "0xd093a031df30f186976a1e2936b16d95ca7919d6": {
-      "lastTimestamp": 1798634871,
-      "lastBlock": 99952890,
+      "lastTimestamp": 1798639672,
+      "lastBlock": 99956091,
       "finalized": {
-        "lastBlock": 99952888,
-        "blockHash": "0xdcc9e78dea67f60bc0484996a7cb78c0800c8c093115cd596ab6bd37e8671638",
+        "lastBlock": 99956089,
+        "blockHash": "0x97dffd1aa5b4dee5f25c0f8a674aa3b91402dedbb1c35c655f81038b2b8a7836",
         "totalRaw": "3832931099258",
         "identity": {
           "chain": "polygon",
@@ -28,14 +28,14 @@
           "decimals": 6
         }
       },
-      "blockHash": "0x64117308082cfaede0382d0242274a06dc967aea27b328ebd1548ac579e6e16e"
+      "blockHash": "0x1a3c3be8eb9f8623b441de92fcd7d3873d032138d4d24e4c89a07323942c5d2a"
     },
     "0xd22a820dc52f1cacea7a5c86da16757f434f43c6": {
-      "lastTimestamp": 1798634873,
-      "lastBlock": 77222489,
+      "lastTimestamp": 1798639674,
+      "lastBlock": 77246493,
       "finalized": {
-        "lastBlock": 77213820,
-        "blockHash": "0xd55cc30b06f9f019e26de42edc782fdbc7d111d2c9943c0ebb226be715f9a0e8",
+        "lastBlock": 77240614,
+        "blockHash": "0x98b5392735b796328f0ab37a3ba4e5e83d8564c1c4a9d73f31b6fc46ee0df5e3",
         "totalRaw": "3408926683462",
         "identity": {
           "chain": "base",
@@ -44,8 +44,8 @@
           "decimals": 6
         }
       },
-      "blockHash": "0xc79533be2614bda8bfc45e3293f2f1b1e162ca2965070b85cc06bd1367626402"
+      "blockHash": "0xf105b3f7bde8479345ab1aa3a51f99af468334cd92f170fe09be8aeefc2aa798"
     }
   },
-  "lastUpdated": "2026-12-30T12:47:54.483Z"
+  "lastUpdated": "2026-12-30T14:07:55.073Z"
 }
