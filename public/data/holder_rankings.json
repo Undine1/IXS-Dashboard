@@ -12,14 +12,14 @@
       "rank": 2,
       "holder": "0x21dd761cac8461a68344f40d2f12e172a18a297f",
       "chainsHolding": 1,
-      "totalIxs": "8,847,130.89",
+      "totalIxs": "8,837,585.89",
       "label": "Nexera Bridge"
     },
     {
       "rank": 3,
       "holder": "0x5a58505a96d1dbf8df91cb21b54419fc36e93fde",
       "chainsHolding": 1,
-      "totalIxs": "4,250,857.59",
+      "totalIxs": "4,241,313.59",
       "label": "Wormhole Bridge"
     },
     {
@@ -33,7 +33,7 @@
       "rank": 5,
       "holder": "0xc09bf2b1bc8725903c509e8caeef9190857215a8",
       "chainsHolding": 1,
-      "totalIxs": "3,379,671.24",
+      "totalIxs": "3,389,216.24",
       "label": "Uniswap V2"
     },
     {
@@ -4202,7 +4202,7 @@
       "label": null
     }
   ],
-  "totalRowCount": 11291,
-  "lastRefreshed": "2026-12-31T03:27:56.144Z",
+  "totalRowCount": 11292,
+  "lastRefreshed": "2026-12-31T04:48:11.397Z",
   "source": "rpc-snapshot"
 }
