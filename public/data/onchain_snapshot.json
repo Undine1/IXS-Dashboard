@@ -1,6 +1,6 @@
 {
   "pools": {
-    "generatedAt": "2026-12-30T23:28:22.968Z",
+    "generatedAt": "2026-12-31T00:48:18.062Z",
     "data": {
       "pools": [
         {
@@ -13,9 +13,9 @@
           "protocol": "uniswap-v4",
           "explorerUrl": "https://dexscreener.com/robinhood/0x252827c9712732983d1d720e87ff5f2d875fae840ff128c0331cce0baa6a4bf8",
           "valuation": "liquidity-principal",
-          "value": 291028.4244387527,
-          "tokenPriceUsd": 0.0015668788084286299,
-          "observedAt": "2026-12-30T23:28:21.000Z"
+          "value": 297585.6984748152,
+          "tokenPriceUsd": 0.0016013629063984546,
+          "observedAt": "2026-12-31T00:48:16.000Z"
         },
         {
           "type": "Crypto",
@@ -26,18 +26,18 @@
           "poolManager": "0x000000000004444c5dc75cb358380d2e3de08a90",
           "protocol": "uniswap-v2+v4",
           "explorerUrl": "https://dexscreener.com/ethereum/0x73d7c860998ca3c01ce8c808f5577d94d545d1b4",
-          "value": 105848.03211937018,
-          "observedAt": "2026-12-30T23:28:11.000Z",
+          "value": 108120.74388995962,
+          "observedAt": "2026-12-31T00:48:11.000Z",
           "underlyingPools": [
             {
               "address": "0xc09bf2b1bc8725903c509e8caeef9190857215a8",
               "protocol": "uniswap-v2",
-              "value": 105848.0310034557
+              "value": 108120.74275008483
             },
             {
               "address": "0xd54a5e98dc3d0a90a058d4e46b2db9e7d92dbf50598833035e1f27eac4f23a4f",
               "protocol": "uniswap-v4",
-              "value": 0.0011159144799225724
+              "value": 0.0011398747928609467
             }
           ]
         },
@@ -54,7 +54,7 @@
             "decimals0": 6,
             "decimals1": 18
           },
-          "value": 18893.603332
+          "value": 18991.88216
         },
         {
           "type": "RWA",
@@ -67,7 +67,7 @@
             "decimals0": 18,
             "decimals1": 18
           },
-          "value": 6714.493567128441
+          "value": 6789.194175228178
         },
         {
           "type": "RWA",
@@ -80,7 +80,7 @@
             "decimals0": 18,
             "decimals1": 18
           },
-          "value": 2874.9363309163177
+          "value": 2906.9207970596553
         },
         {
           "type": "RWA",
@@ -94,13 +94,13 @@
             "decimals0": 18,
             "decimals1": 18
           },
-          "value": 1709.976603242898
+          "value": 1729.00056846403
         }
       ]
     }
   },
   "burnStats": {
-    "generatedAt": "2026-12-30T23:28:22.968Z",
+    "generatedAt": "2026-12-31T00:48:18.062Z",
     "data": {
       "chainId": 4663,
       "token": "0xdcd7face6a1d0bdd0665ea1b0842fc9ce797862b",
@@ -110,7 +110,7 @@
     }
   },
   "vaultTvl": {
-    "generatedAt": "2026-12-30T23:28:22.968Z",
+    "generatedAt": "2026-12-31T00:48:18.062Z",
     "data": {
       "vaults": [
         {
