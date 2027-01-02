@@ -411,7 +411,7 @@
       "rank": 59,
       "holder": "0xf87b839077db0e5ea5bf8b6460c8413abe72bc2b",
       "chainsHolding": 1,
-      "totalIxs": "142,767.69",
+      "totalIxs": "142,861.47",
       "label": "Contract"
     },
     {
@@ -2495,17 +2495,17 @@
     },
     {
       "rank": 357,
-      "holder": "0xd093a031df30f186976a1e2936b16d95ca7919d6",
-      "chainsHolding": 1,
-      "totalIxs": "19,070.11",
-      "label": "Contract"
-    },
-    {
-      "rank": 358,
       "holder": "0x079714835da18afe013e7ae664d1753278fdf92e",
       "chainsHolding": 1,
       "totalIxs": "18,990.08",
       "label": null
+    },
+    {
+      "rank": 358,
+      "holder": "0xd093a031df30f186976a1e2936b16d95ca7919d6",
+      "chainsHolding": 1,
+      "totalIxs": "18,976.33",
+      "label": "Contract"
     },
     {
       "rank": 359,
@@ -4203,6 +4203,6 @@
     }
   ],
   "totalRowCount": 11288,
-  "lastRefreshed": "2027-01-02T02:27:54.637Z",
+  "lastRefreshed": "2027-01-02T03:47:49.164Z",
   "source": "rpc-snapshot"
 }
